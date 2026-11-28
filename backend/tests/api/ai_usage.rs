@@ -280,7 +280,11 @@ async fn the_background_suggested_question_refresh_records_rows_with_no_person()
     sopho::refresh_stale_suggested_questions(&app.app_state).await;
 
     let refresh_rows = usage_rows_of_agent(&app, SUGGESTED_QUESTIONS_AGENT).await;
-    assert_eq!(refresh_rows.len(), 2, "one per connection");
+    assert_eq!(
+        refresh_rows.len(),
+        1,
+        "one for the connection that is not the demo"
+    );
     for refresh_row in &refresh_rows {
         assert_eq!(refresh_row.user_id, None);
         assert_eq!(refresh_row.tenant_id, app.tenant_id);

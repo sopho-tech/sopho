@@ -191,6 +191,28 @@ pub const USER_MANAGE_PERMISSION: &str = "user:manage";
 pub const TENANT_APPOINT_OWNER_PERMISSION: &str = "tenant:appoint_owner";
 pub const EMAIL_MANAGE_PERMISSION: &str = "email:manage";
 
+pub const DEMO_SOURCE_TYPE: &str = "DEMO";
+pub const DEMO_SOURCE_TYPE_DISPLAY_NAME: &str = "Sopho demo data";
+pub const DEMO_CONNECTION_NOT_CHANGEABLE_CODE: &str = "DEMO_CONNECTION_NOT_CHANGEABLE";
+pub const DEMO_CONNECTION_NOT_CHANGEABLE_MESSAGE: &str =
+    "The Sopho demo data connection cannot be created, edited or shared.";
+pub const DEMO_STATEMENT_NOT_ALLOWED_CODE: &str = "DEMO_STATEMENT_NOT_ALLOWED";
+pub const TENANT_DEMO_DATA_TABLE_SET_ASIDE: &str = "tenant_demo_data_set_aside";
+pub const TENANT_DEMO_DATA_TABLE: &str = "tenant_demo_data";
+pub const DEMO_DATA_PENDING_STATUS: &str = "PENDING";
+pub const DEMO_DATA_DONE_STATUS: &str = "DONE";
+pub const DEMO_CELL_COUNT: i64 = 23;
+pub const DEMO_DASHBOARD_CHART_COUNT: usize = 11;
+pub const DEMO_ORDER_COUNT_QUERY: &str = "select count(1) as order_count from orders";
+pub const DEMO_SUGGESTED_QUESTIONS: [&str; 5] = [
+    "What is the total revenue for each month?",
+    "Which product categories bring in the most revenue?",
+    "What share of orders was delivered on time?",
+    "How do review scores differ by payment type?",
+    "Which customer states place the most orders?",
+];
+pub const SUGGESTED_QUESTION_TABLE: &str = "suggested_question";
+pub const SUGGESTED_QUESTION_TABLE_SET_ASIDE: &str = "suggested_question_set_aside";
 pub const DEMO_CANVAS_NAME: &str = "Ecommerce Sales";
 pub const DEMO_CONNECTION_NAME: &str = "Ecommerce Sales Demo";
 pub const LIVE_AI_PROVIDER: &str = "anthropic";

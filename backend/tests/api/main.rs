@@ -9,6 +9,7 @@ mod catalog;
 mod charts;
 mod connection_guards;
 mod connections;
+mod demo_data;
 mod email_outbox;
 mod invitation_links;
 mod invitations;

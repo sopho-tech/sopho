@@ -18,6 +18,7 @@ use crate::tenant::dto::{
 use crate::tenant::error::TenantError;
 use crate::tenant::membership::service as membership_service;
 use crate::tenant::repository;
+use sea_orm::TransactionTrait;
 use uuid::Uuid;
 
 pub async fn create_tenant(
@@ -27,6 +28,29 @@ pub async fn create_tenant(
 ) -> anyhow::Result<tenant::Model> {
     let created_tenant =
         repository::insert_tenant(&app_state.database_connection, name, actor).await?;
+    authorization_service::seed_system_roles_for_tenant(
+        app_state,
+        &TenantId::from_system_unchecked(created_tenant.id),
+    )
+    .await?;
+    Ok(created_tenant)
+}
+
+async fn create_tenant_with_pending_demo_data(
+    app_state: &AppState,
+    name: String,
+    owner_user_id: UserId,
+    actor: &Actor,
+) -> anyhow::Result<tenant::Model> {
+    let transaction = app_state.database_connection.begin().await?;
+    let created_tenant = repository::insert_tenant(&transaction, name, actor).await?;
+    crate::demo::service::record_pending_demo_data_transaction(
+        &transaction,
+        created_tenant.id,
+        owner_user_id.get_uuid(),
+    )
+    .await?;
+    transaction.commit().await?;
     authorization_service::seed_system_roles_for_tenant(
         app_state,
         &TenantId::from_system_unchecked(created_tenant.id),
@@ -59,7 +83,13 @@ pub async fn create_tenant_for_user(
     }
 
     let creator = Actor::human(user_id);
-    let created_tenant = create_tenant(app_state, name, &creator).await?;
+    let is_demo_data_seeded =
+        feature_flag_service::is_feature_enabled(app_state, FeatureFlag::DemoDataForNewTenants);
+    let created_tenant = if is_demo_data_seeded {
+        create_tenant_with_pending_demo_data(app_state, name, user_id, &creator).await?
+    } else {
+        create_tenant(app_state, name, &creator).await?
+    };
     membership_service::add_member_with_role_name(
         app_state,
         &TenantId::from_system_unchecked(created_tenant.id),
@@ -77,6 +107,9 @@ pub async fn create_tenant_for_user(
         )
         .await
         .map_err(anyhow::Error::from)?;
+    }
+    if is_demo_data_seeded {
+        crate::demo::service::seed_demo_data_for_new_tenant(app_state, created_tenant.id).await;
     }
     Ok(created_tenant)
 }

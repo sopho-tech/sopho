@@ -8,6 +8,9 @@ import type {
 import { inviteToTenant, signUpFromInvitation } from "e2e/support/api";
 import {
   API_ROUTES,
+  DEMO_CANVAS_NAME,
+  DEMO_DASHBOARD_CHART_NAME,
+  DEMO_SUGGESTED_QUESTION,
   INVITATION_LINK_PATH,
   INVITATION_SUBJECT,
   INVITED_ROLE,
@@ -18,6 +21,7 @@ import {
   MOCK_IDENTITY_CLAIMS_FIELD,
   MOCK_IDENTITY_SUBJECT_FIELD,
   MOCK_IDENTITY_SUBMIT_LABEL,
+  ORDER_STATUS_NARRATION,
   PASSWORD_RESET_SUBJECT,
   RESET_LINK_PATH,
   RESET_PASSWORD,
@@ -306,6 +310,59 @@ test("a new person signs in with single sign-on and creates their own tenants", 
   await expect(
     visitor.page.getByText(SELF_SERVE_TENANT_LIMIT_MESSAGE),
   ).toBeVisible();
+  await visitor.context.close();
+});
+
+test("a new person finds the demo dashboard and gets an answer without adding an AI key", async ({
+  browser,
+  baseURL,
+}) => {
+  const explorer = newPerson("explorer");
+  const visitor = await openVisitorPage(browser, baseURL);
+  await visitor.page.goto(APP_URLS.SIGN_IN);
+  await visitor.page
+    .getByRole("button", {
+      name: SINGLE_SIGN_ON_PROVIDER_DISPLAY_NAME,
+      exact: true,
+    })
+    .click();
+  await signInAtIdentityProvider(
+    visitor.page,
+    `explorer-subject-${randomUUID()}`,
+    explorer,
+  );
+  await visitor.page.getByLabel("Enter tenant name").fill("Explorer Analytics");
+  await visitor.page
+    .getByRole("button", { name: "Create tenant", exact: true })
+    .click();
+  await expect(visitor.page).toHaveURL(TENANT_HOME_URL_PATTERN);
+  const explorerTenantUrl = visitor.page.url();
+
+  await visitor.page
+    .getByRole("heading", { name: DEMO_CANVAS_NAME, exact: true })
+    .click();
+  await visitor.page.getByRole("tab").last().click();
+  await expect(visitor.page).toHaveURL(/\/dashboard$/);
+  await expect(
+    visitor.page.getByRole("heading", {
+      name: DEMO_DASHBOARD_CHART_NAME,
+      exact: true,
+    }),
+  ).toBeVisible();
+
+  await visitor.page.goto(
+    `${new URL(explorerTenantUrl).pathname.replace(/\/$/, "")}${APP_URLS.NEW_CONVERSATION}`,
+  );
+  await visitor.page
+    .getByText(DEMO_SUGGESTED_QUESTION, { exact: true })
+    .click();
+  const composer = visitor.page.getByRole("textbox", {
+    name: "Ask anything about your data",
+  });
+  await expect(composer).toHaveText(DEMO_SUGGESTED_QUESTION);
+  await composer.press("Enter");
+
+  await expect(visitor.page.getByText(ORDER_STATUS_NARRATION)).toBeVisible();
   await visitor.context.close();
 });
 

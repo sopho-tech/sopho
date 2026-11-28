@@ -237,6 +237,33 @@ pub async fn execute_create_canvas(
     Ok(created)
 }
 
+pub async fn execute_create_canvas_transaction(
+    transaction: &sea_orm::DatabaseTransaction,
+    tenant_id: &TenantId,
+    ownership: ResourceOwnership,
+    actor: &Actor,
+    payload: dto::CreateCanvasDto,
+) -> Result<dto::CreateCanvasResult, sea_orm::DbErr> {
+    create_canvas_transaction(transaction, tenant_id, ownership, payload, actor).await
+}
+
+pub async fn execute_delete_canvas_if_present(
+    app_state: &AppState,
+    tenant_id: &TenantId,
+    id: Uuid,
+) -> Result<(), CanvasError> {
+    if repository::get_canvas(&app_state.database_connection, tenant_id, id)
+        .await?
+        .is_none()
+    {
+        return Ok(());
+    }
+    let transaction = app_state.database_connection.begin().await?;
+    delete_canvas_in_transaction(&transaction, tenant_id, id).await?;
+    transaction.commit().await?;
+    Ok(())
+}
+
 async fn create_canvas_transaction(
     txn: &sea_orm::DatabaseTransaction,
     tenant_id: &TenantId,

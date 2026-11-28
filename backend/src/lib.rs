@@ -70,20 +70,29 @@ pub async fn initialize(app_state: &AppState) -> anyhow::Result<()> {
     db::run_migrations(&app_state.database_connection).await?;
     tenant::service::reconcile_system_roles_for_all_tenants(app_state).await?;
     app_state.load_ai_configuration().await;
+    if feature_flag::service::is_feature_enabled(app_state, FeatureFlag::DemoDataForNewTenants)
+        || feature_flag::service::is_feature_enabled(app_state, FeatureFlag::DefaultTenant)
+    {
+        database::service::ensure_demo_database_can_be_opened(app_state).await?;
+    }
     startup_seeding::service::run_startup_seeding(app_state).await?;
     Ok(())
 }
 
 pub async fn refresh_stale_suggested_questions(app_state: &AppState) {
-    scheduler::refresh_all_stale_for_every_tenant(app_state).await;
+    suggested_question::service::refresh_all_stale_for_every_tenant(app_state).await;
 }
 
 pub async fn run_startup_suggested_question_refresh(app_state: &AppState) {
-    scheduler::run_startup_suggested_question_refresh(app_state).await;
+    suggested_question::service::run_startup_refresh(app_state).await;
+}
+
+pub async fn retry_pending_demo_data(app_state: &AppState) {
+    demo::service::retry_pending_demo_data(app_state).await;
 }
 
 pub async fn is_any_background_job_scheduled(app_state: &AppState) -> anyhow::Result<bool> {
-    scheduler::is_any_job_scheduled(app_state).await
+    scheduler::service::is_any_job_scheduled(app_state).await
 }
 
 pub async fn deliver_due_emails(app_state: &AppState) -> anyhow::Result<()> {
@@ -248,7 +257,7 @@ pub async fn run() -> anyhow::Result<()> {
     dotenv().ok();
     let app_state = AppState::from_env().await?;
     initialize(&app_state).await?;
-    scheduler::start(app_state.clone()).await;
+    scheduler::service::start(app_state.clone()).await;
     email_delivery::service::start_email_sender(app_state.clone());
     rate_limit::service::start_limiter_cleanup(&app_state.rate_limiters);
     let listener =

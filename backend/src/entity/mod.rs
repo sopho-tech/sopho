@@ -26,6 +26,7 @@ pub mod self_serve_tenant_creation;
 pub mod session;
 pub mod suggested_question;
 pub mod tenant;
+pub mod tenant_demo_data;
 pub mod tenant_invitation;
 pub mod tenant_membership;
 pub mod user;

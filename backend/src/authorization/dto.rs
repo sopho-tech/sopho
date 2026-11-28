@@ -237,7 +237,7 @@ mod tests {
         "src/authorization/dto.rs",
         "src/demo/service.rs",
         "src/platform/service.rs",
-        "src/scheduler/mod.rs",
+        "src/suggested_question/service.rs",
         "src/tenant/invitation/service.rs",
         "src/tenant/service.rs",
     ];

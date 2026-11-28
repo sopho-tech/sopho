@@ -39,6 +39,8 @@ pub enum SourceType {
     Supabase,
     #[strum(message = "SQLite")]
     Sqlite,
+    #[strum(message = "Sopho demo data")]
+    Demo,
 }
 
 impl SourceType {
@@ -55,7 +57,14 @@ impl SourceType {
     pub fn to_sql_dialect(self) -> SqlDialect {
         match self {
             SourceType::Postgresql | SourceType::Supabase => SqlDialect::Postgresql,
-            SourceType::Sqlite => SqlDialect::Sqlite,
+            SourceType::Sqlite | SourceType::Demo => SqlDialect::Sqlite,
+        }
+    }
+
+    pub fn is_offered_for_new_connections(self) -> bool {
+        match self {
+            SourceType::Postgresql | SourceType::Supabase | SourceType::Sqlite => true,
+            SourceType::Demo => false,
         }
     }
 }
@@ -92,10 +101,14 @@ impl fmt::Display for ConnectionStatus {
 pub const CONNECTION_NOT_FOUND_MESSAGE: &str = "Connection not found";
 pub const MISSING_SOURCE_TYPE_DISPLAY_NAME_MESSAGE: &str =
     "a source type was declared without a display name";
+pub const DEMO_CONNECTION_NAME: &str = "Ecommerce Sales Demo";
+pub const DEMO_CONNECTION_DESCRIPTION: &str = "Demo database with ecommerce sales data";
+pub const DEMO_CONNECTION_NOT_CHANGEABLE_MESSAGE: &str =
+    "The Sopho demo data connection cannot be created, edited or shared.";
 
 #[cfg(test)]
 mod tests {
-    use super::SourceType;
+    use super::{SourceType, SqlDialect};
     use strum::VariantArray;
 
     #[test]
@@ -104,6 +117,31 @@ mod tests {
             .iter()
             .map(|source_type| source_type.display_name())
             .collect();
-        assert_eq!(display_names, ["PostgreSQL", "Supabase", "SQLite"]);
+        assert_eq!(
+            display_names,
+            ["PostgreSQL", "Supabase", "SQLite", "Sopho demo data"]
+        );
+    }
+
+    #[test]
+    fn the_demo_type_uses_the_sqlite_dialect_and_is_not_offered() {
+        assert!(matches!(
+            SourceType::Demo.to_sql_dialect(),
+            SqlDialect::Sqlite
+        ));
+        assert_eq!(SourceType::Demo.to_string(), "DEMO");
+        let offered_source_types: Vec<SourceType> = SourceType::VARIANTS
+            .iter()
+            .copied()
+            .filter(|source_type| source_type.is_offered_for_new_connections())
+            .collect();
+        assert_eq!(
+            offered_source_types,
+            [
+                SourceType::Postgresql,
+                SourceType::Supabase,
+                SourceType::Sqlite
+            ]
+        );
     }
 }

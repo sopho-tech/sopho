@@ -151,5 +151,17 @@ export const SELF_SERVE_TENANT_CREATION_FLAG =
   "SOPHO_FEATURE_SELF_SERVE_TENANT_CREATION";
 export const SELF_SERVE_TENANT_LIMIT_MESSAGE =
   "You have created the maximum of 2 tenants";
+export const DEMO_DATA_FOR_NEW_TENANTS_FLAG =
+  "SOPHO_FEATURE_DEMO_DATA_FOR_NEW_TENANTS";
+export const USE_PLATFORM_AI_FLAG = "SOPHO_FEATURE_USE_PLATFORM_AI";
+export const BACKGROUND_SUGGESTED_QUESTION_REFRESH_FLAG =
+  "SOPHO_FEATURE_BACKGROUND_SUGGESTED_QUESTION_REFRESH";
+export const PLATFORM_AI_PROVIDER = "anthropic";
+export const PLATFORM_AI_API_KEY = "fake-llm-platform-api-key";
+export const PLATFORM_AI_TOKEN_ALLOWANCE = 1_000_000;
+export const DEMO_CANVAS_NAME = "Ecommerce Sales";
+export const DEMO_DASHBOARD_CHART_NAME = "Monthly Revenue";
+export const DEMO_SUGGESTED_QUESTION =
+  "What is the total revenue for each month?";
 export const TENANT_SUSPENDED_MESSAGE =
   "This tenant is suspended. Contact support";

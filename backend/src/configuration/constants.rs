@@ -4,7 +4,6 @@ use strum::{Display, EnumString, IntoStaticStr, VariantArray};
 #[strum(serialize_all = "snake_case")]
 pub enum ConfigurationKey {
     AdminUserSetup,
-    DemoDataSetup,
     DefaultTenantId,
 }
 

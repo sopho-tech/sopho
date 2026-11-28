@@ -14,12 +14,17 @@ use crate::common::time_utils;
 use crate::connection::service as connection_service;
 use crate::data_catalog;
 use crate::entity;
+use crate::feature_flag::constants::FeatureFlag;
+use crate::feature_flag::service as feature_flag_service;
+use crate::request_trace::constants::SUGGESTED_QUESTION_REFRESH_JOB;
+use crate::request_trace::service as request_trace_service;
 use crate::suggested_question::errors::SuggestedQuestionError;
+use crate::tenant::service as tenant_service;
 use chrono::Utc;
 use sea_orm::TransactionTrait;
 use uuid::Uuid;
 
-use tracing::{error, info};
+use tracing::{Instrument, error, info};
 
 const STALE_AFTER_HOURS: i64 = 24;
 
@@ -53,6 +58,39 @@ fn is_stale(generated_at: sea_orm::prelude::DateTimeWithTimeZone) -> bool {
         > chrono::Duration::hours(STALE_AFTER_HOURS)
 }
 
+pub fn is_background_refresh_enabled(app_state: &AppState) -> bool {
+    feature_flag_service::is_feature_enabled(
+        app_state,
+        FeatureFlag::BackgroundSuggestedQuestionRefresh,
+    )
+}
+
+pub async fn run_startup_refresh(app_state: &AppState) {
+    if is_background_refresh_enabled(app_state) {
+        refresh_all_stale_for_every_tenant(app_state).await;
+    }
+}
+
+pub async fn refresh_all_stale_for_every_tenant(app_state: &AppState) {
+    let tenant_ids = match tenant_service::list_active_tenant_ids(app_state).await {
+        Ok(tenant_ids) => tenant_ids,
+        Err(listing_error) => {
+            error!("suggested_question: failed to list tenants: {listing_error}");
+            return;
+        }
+    };
+    for tenant_id in tenant_ids {
+        let job_span = request_trace_service::background_job_span_for_tenant(
+            SUGGESTED_QUESTION_REFRESH_JOB,
+            tenant_id,
+        );
+        let tenant_id = TenantId::from_system_unchecked(tenant_id);
+        refresh_all_stale(app_state, &tenant_id, &Actor::system())
+            .instrument(job_span)
+            .await;
+    }
+}
+
 pub async fn refresh_all_stale(app_state: &AppState, tenant_id: &TenantId, actor: &Actor) {
     let ai_access = match ai_configuration_service::resolve_ai_access(app_state, tenant_id).await {
         Ok(ai_access) => ai_access,
@@ -80,6 +118,9 @@ pub async fn refresh_all_stale(app_state: &AppState, tenant_id: &TenantId, actor
         };
 
     for connection in connections {
+        if connection_service::is_demo_connection(&connection) {
+            continue;
+        }
         let latest = repository::latest_generated_at(
             &app_state.database_connection,
             tenant_id,
@@ -143,6 +184,23 @@ async fn regenerate(
     )
     .await?;
     Ok(())
+}
+
+pub async fn replace_with_fixed_questions(
+    app_state: &AppState,
+    tenant_id: &TenantId,
+    connection_id: Uuid,
+    questions: Vec<String>,
+    actor: &Actor,
+) -> Result<(), sea_orm::DbErr> {
+    replace_batch(
+        &app_state.database_connection,
+        tenant_id,
+        connection_id,
+        questions,
+        actor,
+    )
+    .await
 }
 
 async fn replace_batch(

@@ -198,6 +198,7 @@ pub struct DeploymentFlags {
     pub rate_limits: Option<RateLimitSettings>,
     pub tenant_member_limit: Option<u64>,
     pub platform_ai: Option<PlatformAiDeployment>,
+    pub is_demo_data_for_new_tenants_on: bool,
 }
 
 #[derive(Clone)]
@@ -677,6 +678,10 @@ fn test_configurations(
             FeatureFlag::TrustProxyClientAddress,
             deployment_flags.is_proxy_client_address_trusted,
         );
+    let configurations_builder = configurations_builder.feature_flag(
+        FeatureFlag::DemoDataForNewTenants,
+        deployment_flags.is_demo_data_for_new_tenants_on,
+    );
     let configurations_builder = match deployment_flags.rate_limits {
         Some(rate_limits) => configurations_builder.rate_limits(rate_limits),
         None => configurations_builder,

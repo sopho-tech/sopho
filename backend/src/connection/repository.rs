@@ -32,6 +32,18 @@ pub async fn get_connection(
         .await
 }
 
+pub async fn find_connection_by_source_type(
+    db: &DatabaseConnection,
+    tenant_id: &TenantId,
+    source_type_name: &str,
+) -> Result<Option<connection::Model>, DbErr> {
+    connection::Entity::find()
+        .filter(connection::Column::TenantId.eq(tenant_id.get_uuid()))
+        .filter(connection::Column::SourceType.eq(source_type_name))
+        .one(db)
+        .await
+}
+
 pub async fn get_all_connections(
     db: &DatabaseConnection,
     tenant_id: &TenantId,

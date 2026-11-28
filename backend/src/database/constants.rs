@@ -6,6 +6,14 @@ pub struct QueryResult {
 
 pub const POSTGRES_POOL_MAX_CONNECTIONS: u32 = 10;
 pub const SQLITE_POOL_MAX_CONNECTIONS: u32 = 4;
+pub const DEMO_DATABASE_FILE_PATH: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/demo/ecommerce.db");
+pub const DEMO_POOL_MAX_CONNECTIONS: u32 = 16;
+pub const DEMO_QUERY_TIME_LIMIT_SECONDS: u64 = 15;
+pub const DEMO_QUERY_PROGRESS_CHECK_INSTRUCTIONS: i32 = 1000;
+pub const DEMO_REFUSED_STATEMENT_KEYWORDS: [&str; 4] = ["ATTACH", "DETACH", "VACUUM", "PRAGMA"];
+pub const DEMO_POOL_IS_SHARED_MESSAGE: &str =
+    "the Sopho demo data connection uses the shared demo pool, not a pool of its own";
+pub const DEMO_DATABASE_STATUS_QUERY: &str = "SELECT 1 AS result";
 pub const CATALOG_SAMPLE_VALUES_PER_COLUMN: usize = 5;
 pub const CATALOG_SAMPLE_COLUMNS_PER_QUERY: usize = 50;
 pub const CATALOG_TABLE_FETCH_CONCURRENCY: usize = 8;

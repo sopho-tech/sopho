@@ -48,6 +48,8 @@ pub enum ErrorCode {
     TenantSuspended,
     TenantMemberLimitReached,
     PlatformAiAllowanceUsed,
+    DemoConnectionNotChangeable,
+    DemoStatementNotAllowed,
 }
 
 impl ErrorCode {

@@ -26,8 +26,6 @@ pub const ADMINISTRATOR_EMAILS_NEED_PROVIDER_REASON: &str =
 pub const DEFAULT_TENANT_NEEDS_ADMINISTRATOR_REASON: &str =
     "the default tenant and its demo are owned by the seeded administrator";
 pub const DISABLED_CONNECTION_TYPE_SEPARATOR: char = ',';
-pub const DEFAULT_TENANT_DEMO_NEEDS_SQLITE_REASON: &str =
-    "the default tenant's demo is a SQLite connection";
 pub const CONTENT_TYPE_OPTIONS_HEADER_VALUE: &str = "nosniff";
 pub const REFERRER_POLICY_HEADER_VALUE: &str = "strict-origin-when-cross-origin";
 pub const CONTENT_SECURITY_POLICY_HEADER_VALUE: &str = "frame-ancestors 'none'";
