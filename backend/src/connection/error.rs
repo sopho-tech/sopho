@@ -3,7 +3,9 @@ use crate::authorization::errors::AuthorizationError;
 use crate::common::errors::{
     ConnectionGuardError, CreateConnectionError, GetDatabaseConnectionError, UpdateConnectionError,
 };
-use crate::connection::constants::CONNECTION_NOT_FOUND_MESSAGE;
+use crate::connection::constants::{
+    CONNECTION_NOT_FOUND_MESSAGE, DEMO_CONNECTION_NOT_CHANGEABLE_MESSAGE,
+};
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -18,6 +20,8 @@ pub enum ConnectionError {
     InvalidRequest(String),
     #[error("{0}")]
     Refused(ConnectionGuardError),
+    #[error("{DEMO_CONNECTION_NOT_CHANGEABLE_MESSAGE}")]
+    DemoConnectionNotChangeable,
     #[error("Failed to encrypt connection")]
     Encryption,
     #[error("{0}")]

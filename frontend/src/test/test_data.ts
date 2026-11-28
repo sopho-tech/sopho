@@ -148,6 +148,32 @@ export const POSTGRES_CONNECTION: ConnectionDto = {
   modified_by: TEST_USER_ATTRIBUTION,
 };
 
+export const NO_CAPABILITIES: ResourceCapabilities = {
+  can_edit: false,
+  can_delete: false,
+  can_share: false,
+};
+
+export const DEMO_CONNECTION: ConnectionDto = {
+  id: "00000000-0000-4000-8000-000000000103",
+  name: "Ecommerce Sales Demo",
+  source_type: "DEMO",
+  source_type_display_name: "Sopho demo data",
+  is_source_type_available: true,
+  host: "",
+  port: null,
+  database: "Sopho demo data",
+  schema: null,
+  username: "",
+  description: "Demo database with ecommerce sales data",
+  status: StatusType.Active,
+  created_at: "2026-10-01T09:00:00Z",
+  updated_at: "2026-10-01T09:00:00Z",
+  capabilities: NO_CAPABILITIES,
+  created_by: TEST_USER_ATTRIBUTION,
+  modified_by: TEST_USER_ATTRIBUTION,
+};
+
 export const SSE_TEST_STREAM_URL =
   "http://localhost/api/v1/conversational_analytics/stream";
 

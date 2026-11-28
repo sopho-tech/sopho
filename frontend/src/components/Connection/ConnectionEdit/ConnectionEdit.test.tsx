@@ -11,8 +11,11 @@ import {
   testTenantApiUrl,
   testTenantPath,
 } from "src/test/tenant_routes";
-import { POSTGRES_CONNECTION } from "src/test/test_data";
-import { UNAVAILABLE_CONNECTION_MESSAGE } from "src/components/Connection/constants";
+import { DEMO_CONNECTION, POSTGRES_CONNECTION } from "src/test/test_data";
+import {
+  CONNECTION_NOT_EDITABLE_MESSAGE,
+  UNAVAILABLE_CONNECTION_MESSAGE,
+} from "src/components/Connection/constants";
 
 const TYPE_DISABLED_MESSAGE =
   "PostgreSQL connections are turned off on this deployment";
@@ -142,6 +145,41 @@ describe("edit connection form", () => {
       .toHaveValue(POSTGRES_CONNECTION.name);
     await expect
       .element(page.getByText(UNAVAILABLE_CONNECTION_MESSAGE))
+      .not.toBeInTheDocument();
+    await expect
+      .element(page.getByText(CONNECTION_NOT_EDITABLE_MESSAGE))
+      .not.toBeInTheDocument();
+  });
+
+  test("offers no form for a connection the backend says cannot be edited", async () => {
+    worker.use(
+      http.get(testTenantApiUrl(API_ENDPOINTS.CONNECTION.GET_BY_ID), () =>
+        HttpResponse.json(DEMO_CONNECTION),
+      ),
+    );
+    await renderWithProviders({
+      routes: [
+        {
+          path: tenantRoutePattern(APP_ROUTES.CONNECTION_EDIT),
+          element: <ConnectionEdit />,
+        },
+      ],
+      initialPath: testTenantPath(
+        APP_ROUTES.CONNECTION_EDIT.replace(":id", DEMO_CONNECTION.id),
+      ),
+    });
+
+    await expect
+      .element(page.getByText(CONNECTION_NOT_EDITABLE_MESSAGE))
+      .toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Go back to Settings" }))
+      .toBeVisible();
+    await expect
+      .element(page.getByPlaceholder("Connection name"))
+      .not.toBeInTheDocument();
+    await expect
+      .element(page.getByRole("button", { name: "Save Changes" }))
       .not.toBeInTheDocument();
   });
 });

@@ -4,8 +4,8 @@ use crate::common::time_utils;
 use crate::entity::{role, self_serve_tenant_creation, tenant, tenant_membership};
 use sea_orm::sea_query::Expr;
 use sea_orm::{
-    ActiveModelTrait, ColumnTrait, DatabaseConnection, DbErr, EntityTrait, PaginatorTrait,
-    QueryFilter, QueryOrder, Set,
+    ActiveModelTrait, ColumnTrait, ConnectionTrait, DatabaseConnection, DbErr, EntityTrait,
+    PaginatorTrait, QueryFilter, QueryOrder, Set,
 };
 use uuid::Uuid;
 
@@ -16,7 +16,7 @@ pub struct TenantMembershipRow {
 }
 
 pub async fn insert_tenant(
-    database_connection: &DatabaseConnection,
+    database_connection: &impl ConnectionTrait,
     name: String,
     actor: &Actor,
 ) -> Result<tenant::Model, DbErr> {

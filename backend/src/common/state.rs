@@ -3,10 +3,10 @@ use crate::ai_configuration;
 use crate::authorization::dto::TenantId;
 use crate::common::constants::{
     ADMINISTRATOR_EMAILS_NEED_PROVIDER_REASON, DEFAULT_SELF_SERVE_TENANT_LIMIT,
-    DEFAULT_TENANT_DEMO_NEEDS_SQLITE_REASON, DEFAULT_TENANT_NEEDS_ADMINISTRATOR_REASON,
-    DISABLED_CONNECTION_TYPE_SEPARATOR, EnvironmentVariable, MINIMUM_PLATFORM_AI_TOKEN_ALLOWANCE,
-    MINIMUM_SELF_SERVE_TENANT_LIMIT, MINIMUM_TENANT_MEMBER_LIMIT, NO_PLATFORM_ADMINISTRATOR_REASON,
-    NOBODY_CAN_SIGN_IN_REASON, OidcProviderVariable, PLATFORM_ADMINISTRATOR_EMAIL_SEPARATOR,
+    DEFAULT_TENANT_NEEDS_ADMINISTRATOR_REASON, DISABLED_CONNECTION_TYPE_SEPARATOR,
+    EnvironmentVariable, MINIMUM_PLATFORM_AI_TOKEN_ALLOWANCE, MINIMUM_SELF_SERVE_TENANT_LIMIT,
+    MINIMUM_TENANT_MEMBER_LIMIT, NO_PLATFORM_ADMINISTRATOR_REASON, NOBODY_CAN_SIGN_IN_REASON,
+    OidcProviderVariable, PLATFORM_ADMINISTRATOR_EMAIL_SEPARATOR,
     PLATFORM_AI_WITH_BACKGROUND_REFRESH_REASON, REDACTED_SECRET,
     SEEDED_ADMINISTRATOR_CANNOT_SIGN_IN_REASON, SMTP_TIMEOUT_SECONDS, SmtpTls,
 };
@@ -16,6 +16,7 @@ use crate::common::cryptography_utils::{
 use crate::common::errors::ConfigurationError;
 use crate::common::url_utils::validated_base_url;
 use crate::connection::constants::SourceType;
+use crate::database::demo::{DemoDatabasePool, new_demo_database_pool};
 use crate::database::pool::{DatabasePoolRegistry, new_database_pool_registry};
 use crate::db;
 use crate::email_delivery;
@@ -381,6 +382,9 @@ pub fn disabled_connection_types_from_variable(
                 value: source_type_name.to_string(),
             }
         })?;
+        if source_type == SourceType::Demo {
+            return Err(ConfigurationError::DemoConnectionTypeCannotBeDisabled);
+        }
         if disabled_connection_types.contains(&source_type) {
             return Err(ConfigurationError::DuplicateDisabledConnectionType {
                 value: source_type_name.to_string(),
@@ -405,9 +409,6 @@ pub fn validate_setting_combinations(
         .is_enabled(FeatureFlag::DefaultTenant);
     let has_oidc_provider = !configurations.oidc_providers.is_empty();
     let has_administrator_emails = !configurations.platform_administrator_emails.is_empty();
-    let is_sqlite_disabled = configurations
-        .disabled_connection_types
-        .contains(&SourceType::Sqlite);
     let contradiction = |first_setting: String, second_setting: String, reason: &'static str| {
         Err(ConfigurationError::ContradictorySettings {
             first_setting,
@@ -462,13 +463,6 @@ pub fn validate_setting_combinations(
             FeatureFlag::UsePlatformAi.environment_variable_name(),
             FeatureFlag::BackgroundSuggestedQuestionRefresh.environment_variable_name(),
             PLATFORM_AI_WITH_BACKGROUND_REFRESH_REASON,
-        );
-    }
-    if is_sqlite_disabled && is_default_tenant_on {
-        return contradiction(
-            EnvironmentVariable::SophoDisabledConnectionTypes.to_string(),
-            FeatureFlag::DefaultTenant.environment_variable_name(),
-            DEFAULT_TENANT_DEMO_NEEDS_SQLITE_REASON,
         );
     }
     Ok(())
@@ -987,6 +981,7 @@ pub struct AppState {
     pub model_client: Arc<RwLock<HashMap<Uuid, ModelClient>>>,
     pub platform_model_client: Option<ModelClient>,
     pub database_pools: DatabasePoolRegistry,
+    pub demo_database_pool: DemoDatabasePool,
     pub email_transport: Option<EmailTransport>,
     pub rate_limiters: Option<RateLimiters>,
 }
@@ -1014,6 +1009,7 @@ impl AppState {
             config,
             model_client: Arc::new(RwLock::new(HashMap::new())),
             database_pools: new_database_pool_registry(),
+            demo_database_pool: new_demo_database_pool(),
             email_transport,
         })
     }
@@ -1584,13 +1580,29 @@ mod tests {
     }
 
     #[test]
-    fn disabling_sqlite_is_refused_while_the_default_tenant_is_on() {
-        assert_contradiction(
-            with_password_administrator(configurations_builder())
-                .disabled_connection_types("SQLITE"),
-            "SOPHO_DISABLED_CONNECTION_TYPES",
-            "SOPHO_FEATURE_DEFAULT_TENANT",
+    fn disabling_sqlite_is_accepted_while_the_default_tenant_is_on() {
+        let configurations = with_password_administrator(configurations_builder())
+            .disabled_connection_types("SQLITE")
+            .build()
+            .unwrap();
+        assert_eq!(
+            configurations.disabled_connection_types,
+            vec![SourceType::Sqlite]
         );
+    }
+
+    #[test]
+    fn naming_the_demo_type_in_the_disabled_types_is_refused() {
+        for demo_entry_list in ["DEMO", "SQLITE,DEMO", " DEMO , SUPABASE"] {
+            assert!(
+                matches!(
+                    disabled_connection_types_from_variable(Some(demo_entry_list.into()))
+                        .unwrap_err(),
+                    ConfigurationError::DemoConnectionTypeCannotBeDisabled
+                ),
+                "{demo_entry_list:?} was not refused"
+            );
+        }
     }
 
     #[test]

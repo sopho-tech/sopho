@@ -1,7 +1,10 @@
 use crate::common::Configurations;
 use crate::common::errors::GetDatabaseConnectionError;
 use crate::connection::constants::SourceType;
-use crate::database::constants::{POSTGRES_POOL_MAX_CONNECTIONS, SQLITE_POOL_MAX_CONNECTIONS};
+use crate::database::constants::{
+    DEMO_POOL_IS_SHARED_MESSAGE, POSTGRES_POOL_MAX_CONNECTIONS, SQLITE_POOL_MAX_CONNECTIONS,
+};
+use crate::database::demo::{DemoDatabasePool, get_demo_database_pool};
 use crate::database::{guard, postgres, sqlite};
 use crate::entity;
 use sha2::{Digest, Sha256};
@@ -34,6 +37,7 @@ enum DatabaseTarget {
     Sqlite {
         connect_options: Box<SqliteConnectOptions>,
     },
+    Demo,
 }
 
 pub fn new_database_pool_registry() -> DatabasePoolRegistry {
@@ -73,6 +77,7 @@ fn resolve_database_target(
         SourceType::Sqlite => Ok(DatabaseTarget::Sqlite {
             connect_options: Box::new(sqlite::connect_options(connection)?),
         }),
+        SourceType::Demo => Ok(DatabaseTarget::Demo),
     }
 }
 
@@ -101,18 +106,31 @@ async fn build_database_pool(
                 .connect_with(*connect_options)
                 .await?,
         )),
+        DatabaseTarget::Demo => Err(GetDatabaseConnectionError::PoolUnavailable(
+            DEMO_POOL_IS_SHARED_MESSAGE.to_string(),
+        )),
     }
 }
 
 pub async fn get_database_pool(
     configurations: &Configurations,
     registry: &DatabasePoolRegistry,
+    demo_database_pool: &DemoDatabasePool,
     connection: &entity::connection::Model,
 ) -> Result<DatabasePool, GetDatabaseConnectionError> {
     let source_type = SourceType::from_str(&connection.source_type)
         .map_err(GetDatabaseConnectionError::SourceTypeParse)?;
     guard::ensure_source_type_is_enabled(configurations, source_type)?;
-    let database_target = resolve_database_target(connection, source_type)?;
+    let database_target = match resolve_database_target(connection, source_type)? {
+        DatabaseTarget::Demo => {
+            return Ok(DatabasePool::Sqlite(
+                get_demo_database_pool(demo_database_pool).await?,
+            ));
+        }
+        database_target @ (DatabaseTarget::Postgres { .. } | DatabaseTarget::Sqlite { .. }) => {
+            database_target
+        }
+    };
     let pool_key = DatabasePoolKey {
         connection_id: connection.id,
         credential_fingerprint: credential_fingerprint(connection),

@@ -2,7 +2,9 @@ use crate::support::canvas_builder::{
     column_names, create_canvas, create_chart_cell, create_sql_cell, order_status_chart_content,
     place_chart_on_dashboard, string_field,
 };
-use crate::support::constants::{AI_PROVIDER_API_KEY, ORDER_STATUS_QUERY, ORDER_STATUS_QUESTION};
+use crate::support::constants::{
+    AI_PROVIDER_API_KEY, DEMO_SOURCE_TYPE, ORDER_STATUS_QUERY, ORDER_STATUS_QUESTION,
+};
 use crate::support::conversation::{
     answer_order_status_question, append_canvas_command, event_data, event_names, last_message,
     run_completion, start_conversation, wait_for_persisted_event,
@@ -382,7 +384,7 @@ async fn the_startup_refresh_generates_suggested_questions_by_default() {
 
     sopho::run_startup_suggested_question_refresh(&app.app_state).await;
 
-    assert_eq!(requests_answered_by(&app, "suggested_questions_agent"), 2);
+    assert_eq!(requests_answered_by(&app, "suggested_questions_agent"), 1);
 }
 
 #[tokio::test]
@@ -433,7 +435,7 @@ async fn the_daily_refresh_is_not_scheduled_when_the_background_refresh_is_off()
 }
 
 #[tokio::test]
-async fn suggested_questions_are_generated_once_for_every_connection() {
+async fn suggested_questions_are_generated_once_for_every_connection_but_the_demo() {
     let mut app = TestApp::spawn().await;
     app.login_as_admin().await;
     app.configure_live_ai_provider("anthropic").await;
@@ -444,6 +446,11 @@ async fn suggested_questions_are_generated_once_for_every_connection() {
     let connections = app.get("/connection").await;
     let connections = connections.body.as_array().expect("connections").clone();
     assert_eq!(connections.len(), 2);
+    let connections: Vec<serde_json::Value> = connections
+        .into_iter()
+        .filter(|connection| connection["source_type"] != DEMO_SOURCE_TYPE)
+        .collect();
+    assert_eq!(connections.len(), 1);
     for connection in &connections {
         let suggested = app
             .get(&format!(

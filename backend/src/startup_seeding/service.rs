@@ -15,7 +15,12 @@ pub async fn run_startup_seeding(app_state: &AppState) -> anyhow::Result<()> {
         let default_tenant_id =
             tenant_service::seed_default_tenant_with_owner(app_state, seeded_administrator.id)
                 .await?;
-        demo_service::seed_demo_data(app_state, default_tenant_id, seeded_administrator.id).await?;
+        demo_service::ensure_demo_data_for_default_tenant(
+            app_state,
+            default_tenant_id,
+            seeded_administrator.id,
+        )
+        .await?;
     }
     Ok(())
 }

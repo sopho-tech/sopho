@@ -17,6 +17,7 @@ import {
   testTenantPath,
 } from "src/test/tenant_routes";
 import {
+  DEMO_CONNECTION,
   POSTGRES_CONNECTION,
   SQLITE_CONNECTION,
   TEST_TENANT_ID,
@@ -88,5 +89,42 @@ describe("connections table", () => {
     await expect
       .element(page.getByText(UNAVAILABLE_CONNECTION_STATUS_LABEL))
       .not.toBeInTheDocument();
+  });
+
+  test("a demo connection offers no edit action", async () => {
+    worker.use(
+      http.get(testTenantApiUrl(API_ENDPOINTS.CONNECTION.GET_ALL), () =>
+        HttpResponse.json([DEMO_CONNECTION]),
+      ),
+    );
+
+    await renderConnectionsTable();
+
+    await expect.element(page.getByText("Sopho demo data")).toBeVisible();
+    await page.getByRole("button", { name: "Connection actions" }).click();
+    await expect
+      .element(page.getByRole("menuitem", { name: "View" }))
+      .toBeVisible();
+    await expect
+      .element(page.getByRole("menuitem", { name: "Edit" }))
+      .not.toBeInTheDocument();
+    await expect
+      .element(page.getByRole("menuitem", { name: "Delete" }))
+      .not.toBeInTheDocument();
+  });
+
+  test("a connection the person may change offers the edit action", async () => {
+    worker.use(
+      http.get(testTenantApiUrl(API_ENDPOINTS.CONNECTION.GET_ALL), () =>
+        HttpResponse.json([POSTGRES_CONNECTION]),
+      ),
+    );
+
+    await renderConnectionsTable();
+
+    await page.getByRole("button", { name: "Connection actions" }).click();
+    await expect
+      .element(page.getByRole("menuitem", { name: "Edit" }))
+      .toBeVisible();
   });
 });

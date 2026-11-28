@@ -17,6 +17,7 @@ pub enum FeatureFlag {
     RateLimiting,
     TrustProxyClientAddress,
     UsePlatformAi,
+    DemoDataForNewTenants,
 }
 
 impl FeatureFlag {
@@ -29,7 +30,8 @@ impl FeatureFlag {
             FeatureFlag::SelfServeTenantCreation
             | FeatureFlag::RateLimiting
             | FeatureFlag::TrustProxyClientAddress
-            | FeatureFlag::UsePlatformAi => false,
+            | FeatureFlag::UsePlatformAi
+            | FeatureFlag::DemoDataForNewTenants => false,
             FeatureFlag::PasswordSignIn
             | FeatureFlag::SeedPasswordAdministrator
             | FeatureFlag::DefaultTenant

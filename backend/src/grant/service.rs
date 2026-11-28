@@ -2,6 +2,7 @@ use crate::authorization::constants::{AccessLevel, Action, ResourceType, Visibil
 use crate::authorization::dto::{AuthorizationSubject, TenantContext, TenantId};
 use crate::authorization::service as authorization_service;
 use crate::common::AppState;
+use crate::connection::error::ConnectionError;
 use crate::grant::constants::{PRINCIPAL_IS_OWNER_MESSAGE, PRINCIPAL_NOT_A_MEMBER_MESSAGE};
 use crate::grant::dto::{CreateGrantDto, GrantDto, ResourceSharingDto, UpdateVisibilityDto};
 use crate::grant::error::GrantError;
@@ -52,6 +53,32 @@ async fn require_share_rights(
     authorization_service::require_access(app_state, tenant_context, subject, Action::Share)
         .await?;
     Ok(())
+}
+
+async fn require_sharing_can_change(
+    app_state: &AppState,
+    tenant_context: &TenantContext,
+    subject: &AuthorizationSubject,
+) -> Result<(), GrantError> {
+    match subject.resource_type() {
+        ResourceType::Canvas | ResourceType::Conversation => Ok(()),
+        ResourceType::Connection => {
+            crate::connection::service::ensure_connection_sharing_can_change(
+                app_state,
+                tenant_context.tenant_id(),
+                subject.resource_id(),
+            )
+            .await
+            .map_err(|connection_error| match connection_error {
+                ConnectionError::DemoConnectionNotChangeable => {
+                    GrantError::DemoConnectionNotChangeable
+                }
+                ConnectionError::NotFound => GrantError::ResourceNotFound,
+                ConnectionError::Database(database_error) => GrantError::Database(database_error),
+                other_error => GrantError::Internal(other_error.to_string()),
+            })
+        }
+    }
 }
 
 async fn members_by_user_id(
@@ -172,6 +199,7 @@ pub async fn create_grant(
     )
     .await?;
     require_share_rights(&app_state, tenant_context, &subject).await?;
+    require_sharing_can_change(&app_state, tenant_context, &subject).await?;
 
     if payload.principal_user_id == subject.owner_user_id() {
         return Err(GrantError::InvalidRequest(
@@ -228,6 +256,7 @@ pub async fn update_visibility(
 
     let subject = load_subject(&app_state, tenant_context, resource_type, resource_id).await?;
     require_share_rights(&app_state, tenant_context, &subject).await?;
+    require_sharing_can_change(&app_state, tenant_context, &subject).await?;
 
     set_resource_visibility(
         &app_state,
@@ -269,6 +298,7 @@ pub async fn revoke_grant(
     let subject =
         load_subject(&app_state, tenant_context, resource_type, grant.resource_id).await?;
     require_share_rights(&app_state, tenant_context, &subject).await?;
+    require_sharing_can_change(&app_state, tenant_context, &subject).await?;
 
     repository::revoke_grant(
         &app_state.database_connection,

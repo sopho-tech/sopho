@@ -83,20 +83,20 @@ A feature flag turns one behaviour of Sopho on or off for the whole deployment. 
 | `SOPHO_FEATURE_RATE_LIMITING`                         | `false` | Limits how fast requests may arrive. See [Rate limiting](#rate-limiting)                                                                                                             |
 | `SOPHO_FEATURE_TRUST_PROXY_CLIENT_ADDRESS`            | `false` | Reads a visitor's address from the `x-forwarded-for` header a reverse proxy sets. Turn it on only when Sopho is reachable solely through that proxy                                  |
 | `SOPHO_FEATURE_USE_PLATFORM_AI`                       | `false` | Lets a tenant with no AI key of its own use AI on a key the deployment provides, up to an allowance. See [Platform AI](#platform-ai)                                                 |
+| `SOPHO_FEATURE_DEMO_DATA_FOR_NEW_TENANTS`             | `false` | Gives every tenant created from then on the ecommerce demo: a read-only connection, a canvas with a dashboard, and suggested questions. See [Demo data](#demo-data)                  |
 
 ### Combinations Sopho refuses
 
 Some settings cannot work together. Sopho fails to start and names both settings when:
 
-| If                                                      | Then you also need                                                   | Why                                                                                         |
-| ------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `SOPHO_FEATURE_PASSWORD_SIGN_IN` is `false`             | at least one provider in `SOPHO_OIDC_PROVIDERS`                      | otherwise nobody can sign in                                                                |
-| `SOPHO_FEATURE_PASSWORD_SIGN_IN` is `false`             | `SOPHO_FEATURE_SEED_PASSWORD_ADMINISTRATOR` set to `false`           | the seeded administrator has only a password, so it could never sign in                     |
-| `SOPHO_FEATURE_SEED_PASSWORD_ADMINISTRATOR` is `false`  | at least one address in `SOPHO_PLATFORM_ADMINISTRATOR_EMAILS`        | otherwise a new deployment can never have an administrator                                  |
-| `SOPHO_PLATFORM_ADMINISTRATOR_EMAILS` is set            | at least one provider in `SOPHO_OIDC_PROVIDERS`                      | a listed person becomes an administrator by signing in through a provider                   |
-| `SOPHO_FEATURE_DEFAULT_TENANT` is `true`                | `SOPHO_FEATURE_SEED_PASSWORD_ADMINISTRATOR` set to `true`            | the default tenant and its demo are owned by the seeded administrator                       |
-| `SQLITE` is listed in `SOPHO_DISABLED_CONNECTION_TYPES` | `SOPHO_FEATURE_DEFAULT_TENANT` set to `false`                        | the default tenant's demo is a SQLite connection                                            |
-| `SOPHO_FEATURE_USE_PLATFORM_AI` is `true`               | `SOPHO_FEATURE_BACKGROUND_SUGGESTED_QUESTION_REFRESH` set to `false` | the background refresh would spend the platform key for every tenant with no key of its own |
+| If                                                     | Then you also need                                                   | Why                                                                                         |
+| ------------------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `SOPHO_FEATURE_PASSWORD_SIGN_IN` is `false`            | at least one provider in `SOPHO_OIDC_PROVIDERS`                      | otherwise nobody can sign in                                                                |
+| `SOPHO_FEATURE_PASSWORD_SIGN_IN` is `false`            | `SOPHO_FEATURE_SEED_PASSWORD_ADMINISTRATOR` set to `false`           | the seeded administrator has only a password, so it could never sign in                     |
+| `SOPHO_FEATURE_SEED_PASSWORD_ADMINISTRATOR` is `false` | at least one address in `SOPHO_PLATFORM_ADMINISTRATOR_EMAILS`        | otherwise a new deployment can never have an administrator                                  |
+| `SOPHO_PLATFORM_ADMINISTRATOR_EMAILS` is set           | at least one provider in `SOPHO_OIDC_PROVIDERS`                      | a listed person becomes an administrator by signing in through a provider                   |
+| `SOPHO_FEATURE_DEFAULT_TENANT` is `true`               | `SOPHO_FEATURE_SEED_PASSWORD_ADMINISTRATOR` set to `true`            | the default tenant and its demo are owned by the seeded administrator                       |
+| `SOPHO_FEATURE_USE_PLATFORM_AI` is `true`              | `SOPHO_FEATURE_BACKGROUND_SUGGESTED_QUESTION_REFRESH` set to `false` | the background refresh would spend the platform key for every tenant with no key of its own |
 
 ## SOPHO_SELF_SERVE_TENANT_LIMIT
 
@@ -112,11 +112,24 @@ A type that is turned off is not offered when creating a connection. Connections
 
 A SQLite connection reads a file on the server that runs Sopho, so turn `SQLITE` off on a deployment that people outside your organisation can sign in to.
 
+The demo connection type, `DEMO`, cannot be listed here, and Sopho fails to start if it is. It stays available when `SQLITE` is turned off. See [Demo data](#demo-data).
+
 ## Internal addresses
 
 When `SOPHO_FEATURE_INTERNAL_ADDRESS_CONNECTIONS` is `false`, Sopho refuses a PostgreSQL or Supabase connection whose host is, or resolves to, a loopback, private, link-local, carrier-grade NAT or unspecified address, including the IPv6 equivalents. A host name that does not resolve is refused too. The check runs when a connection is created, changed or first used.
 
 This check gives people a clear error. It is not a complete guard: the host is checked when Sopho first opens a connection to it, and a host name can resolve to a different address later. On a public deployment, also block outbound traffic from Sopho to internal ranges and the cloud metadata address with a firewall.
+
+## Demo data
+
+The demo is an ecommerce data set that ships with Sopho. A tenant that has it gets a connection named `Ecommerce Sales Demo`, an `Ecommerce Sales` canvas with a notebook and a dashboard, and five suggested questions. No AI provider is called to create it.
+
+- The `Default` tenant gets the demo whenever `SOPHO_FEATURE_DEFAULT_TENANT` is `true`.
+- Every tenant created while `SOPHO_FEATURE_DEMO_DATA_FOR_NEW_TENANTS` is `true` gets the demo, whether a person created it for themselves or a platform administrator created it. Tenants that already exist are not given one.
+
+The demo connection is read-only and shared by every tenant. It does not run `ATTACH`, `DETACH`, `VACUUM` or `PRAGMA` statements, and it stops a query that runs longer than 15 seconds. It cannot be created, edited or shared by a person, and the background suggested question refresh leaves its questions alone. The canvas, notebook and dashboard belong to the person who created the tenant and can be edited or deleted like any other.
+
+If the demo cannot be created when a tenant is created, the tenant is still created. Sopho logs the failure and tries again at startup and every ten minutes until the demo exists. A suspended tenant is skipped until it is active again. Sopho fails to start if either flag is on and the demo data file cannot be opened.
 
 ## Platform AI
 

@@ -2,7 +2,7 @@ use crate::attribution::service::{self as attribution_service, AttributionNames}
 use crate::authorization::constants::{Action, ResourceType, Visibility};
 use crate::authorization::dto::Actor;
 use crate::authorization::dto::TenantId;
-use crate::authorization::dto::{AuthorizationSubject, TenantContext};
+use crate::authorization::dto::{AuthorizationSubject, ResourceCapabilities, TenantContext};
 use crate::authorization::errors::AuthorizationError;
 use crate::authorization::service as authorization_service;
 use crate::common::AppState;
@@ -11,9 +11,11 @@ use crate::common::errors::{
     CreateConnectionError, ExecuteSqlError, GetDatabaseConnectionError, UpdateConnectionError,
 };
 use crate::common::time_utils;
-use crate::connection::constants::CONNECTION_NOT_FOUND_MESSAGE;
 use crate::connection::constants::ConnectionStatus;
 use crate::connection::constants::SourceType;
+use crate::connection::constants::{
+    CONNECTION_NOT_FOUND_MESSAGE, DEMO_CONNECTION_DESCRIPTION, DEMO_CONNECTION_NAME,
+};
 use crate::connection::cryptography_utils;
 use crate::connection::dto;
 use crate::connection::error::ConnectionError;
@@ -111,9 +113,16 @@ async fn connection_response_dto_with_names(
         database_service::is_source_type_available(app_state, source_type);
     let mut response_dto =
         dto::ConnectionDto::from_connection(connection, source_type, is_source_type_available);
-    response_dto.capabilities = Some(
-        authorization_service::resolve_capabilities(app_state, tenant_context, subject).await?,
-    );
+    response_dto.capabilities = Some(match source_type {
+        SourceType::Demo => ResourceCapabilities {
+            can_edit: false,
+            can_delete: false,
+            can_share: false,
+        },
+        SourceType::Postgresql | SourceType::Supabase | SourceType::Sqlite => {
+            authorization_service::resolve_capabilities(app_state, tenant_context, subject).await?
+        }
+    });
     response_dto.created_by = Some(created_by);
     response_dto.modified_by = Some(modified_by);
     Ok(response_dto)
@@ -288,6 +297,64 @@ pub async fn execute_create_connection(
     Ok(connection)
 }
 
+pub fn is_demo_connection(connection: &entity::connection::Model) -> bool {
+    connection.source_type == SourceType::Demo.to_string()
+}
+
+pub async fn find_or_create_demo_connection(
+    app_state: &AppState,
+    tenant_id: &TenantId,
+    owner_user_id: Uuid,
+    actor: &Actor,
+) -> Result<entity::connection::Model, CreateConnectionError> {
+    if let Some(mut existing_demo_connection) = repository::find_connection_by_source_type(
+        &app_state.database_connection,
+        tenant_id,
+        &SourceType::Demo.to_string(),
+    )
+    .await?
+    {
+        cryptography_utils::decrypt_connection(
+            &mut existing_demo_connection,
+            &app_state.config.encryption_key,
+        )
+        .map_err(CreateConnectionError::Decryption)?;
+        return Ok(existing_demo_connection);
+    }
+    execute_create_connection(
+        app_state,
+        tenant_id,
+        owner_user_id,
+        dto::CreateConnectionDto {
+            name: DEMO_CONNECTION_NAME.to_string(),
+            username: None,
+            password: None,
+            host: None,
+            port: None,
+            database: SourceType::Demo.display_name().to_string(),
+            schema: None,
+            description: Some(DEMO_CONNECTION_DESCRIPTION.to_string()),
+            source_type: SourceType::Demo,
+        },
+        actor,
+    )
+    .await
+}
+
+pub async fn ensure_connection_sharing_can_change(
+    app_state: &AppState,
+    tenant_id: &TenantId,
+    id: Uuid,
+) -> Result<(), ConnectionError> {
+    let connection = repository::get_connection(&app_state.database_connection, tenant_id, id)
+        .await?
+        .ok_or(ConnectionError::NotFound)?;
+    if is_demo_connection(&connection) {
+        return Err(ConnectionError::DemoConnectionNotChangeable);
+    }
+    Ok(())
+}
+
 pub async fn create_connection(
     app_state: &AppState,
     tenant_context: &TenantContext,
@@ -297,6 +364,9 @@ pub async fn create_connection(
         tenant_context,
         crate::authorization::constants::Permission::ConnectionCreate,
     )?;
+    if payload.source_type == SourceType::Demo {
+        return Err(ConnectionError::DemoConnectionNotChangeable);
+    }
 
     let connection = execute_create_connection(
         app_state,
@@ -360,7 +430,11 @@ pub async fn update_connection(
     id: Uuid,
     payload: dto::UpdateConnectionDto,
 ) -> Result<dto::ConnectionDto, ConnectionError> {
-    authorize_connection(&app_state, tenant_context, id, Action::Write).await?;
+    let stored_connection =
+        authorize_connection(&app_state, tenant_context, id, Action::Write).await?;
+    if is_demo_connection(&stored_connection) {
+        return Err(ConnectionError::DemoConnectionNotChangeable);
+    }
 
     let connection = execute_update_connection(
         &app_state,

@@ -1,6 +1,7 @@
 use crate::common::constants::EnvironmentVariable;
 use crate::common::error_codes::ErrorCode;
 use crate::connection::constants::SourceType;
+use crate::feature_flag::constants::FeatureFlag;
 use crate::rate_limit::constants::{MAXIMUM_RATE_LIMIT_VALUE, MINIMUM_RATE_LIMIT_VALUE};
 use thiserror::Error;
 
@@ -10,6 +11,8 @@ pub enum ConnectionGuardError {
     TypeDisabled { source_type: SourceType },
     #[error("This host is not reachable from this deployment")]
     HostNotAllowed,
+    #[error("The Sopho demo data connection does not run {keyword} statements")]
+    DemoStatementNotAllowed { keyword: &'static str },
 }
 
 impl ConnectionGuardError {
@@ -17,6 +20,9 @@ impl ConnectionGuardError {
         match self {
             ConnectionGuardError::TypeDisabled { .. } => ErrorCode::ConnectionTypeDisabled,
             ConnectionGuardError::HostNotAllowed => ErrorCode::ConnectionHostNotAllowed,
+            ConnectionGuardError::DemoStatementNotAllowed { .. } => {
+                ErrorCode::DemoStatementNotAllowed
+            }
         }
     }
 }
@@ -255,6 +261,12 @@ pub enum ConfigurationError {
         variable = EnvironmentVariable::SophoDisabledConnectionTypes
     )]
     DuplicateDisabledConnectionType { value: String },
+    #[error(
+        "{variable} lists DEMO, but the Sopho demo data connection type cannot be turned off there; {flag} decides whether new tenants get the demo",
+        variable = EnvironmentVariable::SophoDisabledConnectionTypes,
+        flag = FeatureFlag::DemoDataForNewTenants.environment_variable_name()
+    )]
+    DemoConnectionTypeCannotBeDisabled,
     #[error(
         "invalid {variable} {value:?}, expected a whole number of at least 1",
         variable = EnvironmentVariable::SophoTenantMemberLimit

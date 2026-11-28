@@ -101,6 +101,14 @@ fn grant_error_http_response(error: GrantError) -> (StatusCode, axum::Json<Value
                 crate::grant::constants::RESOURCE_NOT_FOUND_MESSAGE,
             )
         }
+        GrantError::DemoConnectionNotChangeable => (
+            StatusCode::FORBIDDEN,
+            axum::Json(serde_json::json!({
+                "error": error.to_string(),
+                "error_code": crate::common::error_codes::ErrorCode::DemoConnectionNotChangeable
+                    .as_str(),
+            })),
+        ),
         GrantError::InvalidRequest(_) => (
             StatusCode::BAD_REQUEST,
             axum::Json(serde_json::json!({ "error": error.to_string() })),

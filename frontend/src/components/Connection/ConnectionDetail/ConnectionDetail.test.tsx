@@ -17,7 +17,7 @@ import {
   testTenantApiUrl,
   testTenantPath,
 } from "src/test/tenant_routes";
-import { POSTGRES_CONNECTION } from "src/test/test_data";
+import { DEMO_CONNECTION, POSTGRES_CONNECTION } from "src/test/test_data";
 
 async function openConnectionDetail(connection: ConnectionDto) {
   worker.use(
@@ -63,5 +63,16 @@ describe("connection details", () => {
     await expect
       .element(page.getByText(UNAVAILABLE_CONNECTION_MESSAGE))
       .not.toBeInTheDocument();
+  });
+
+  test("shows the backend's demo label where a database name would be", async () => {
+    await openConnectionDetail(DEMO_CONNECTION);
+
+    await expect
+      .element(page.getByRole("textbox", { name: "Source Type" }))
+      .toHaveValue(DEMO_CONNECTION.source_type_display_name);
+    await expect
+      .element(page.getByRole("textbox", { name: "Database" }))
+      .toHaveValue("Sopho demo data");
   });
 });

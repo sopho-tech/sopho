@@ -19,7 +19,10 @@ import {
 import { useStore } from "src/store";
 import { APP_ROUTES } from "src/constants/app_routes";
 import { useTenantPath } from "src/utils/tenant";
-import { UNAVAILABLE_CONNECTION_MESSAGE } from "src/components/Connection/constants";
+import {
+  CONNECTION_NOT_EDITABLE_MESSAGE,
+  UNAVAILABLE_CONNECTION_MESSAGE,
+} from "src/components/Connection/constants";
 import { ConnectionDetailsPageStateEnum } from "src/components/Connection/dto";
 
 export function ConnectionEdit() {
@@ -68,6 +71,34 @@ export function ConnectionEdit() {
   if (queryError)
     return <div>Error loading connection: {queryError.message}</div>;
   if (!connection || !id) return <div>No connection data found.</div>;
+  if (!connection.capabilities.can_edit) {
+    return (
+      <Flex
+        flex="grow"
+        paddingX="2xl"
+        paddingY="xs"
+        marginTop="xs"
+        marginBottom="xs"
+        marginLeft="xs"
+        marginRight="xs"
+        direction="column"
+        gap="md"
+      >
+        <Flex justifyContent="space-between">
+          <Heading accessibilityLevel={1}>Edit Connection</Heading>
+          <Button
+            label="Go back to Settings"
+            size="md"
+            backgroundColor="accent"
+            shape="rectangle"
+            leadingIconName="chevron_left"
+            onClick={handleBack}
+          />
+        </Flex>
+        <BannerSlim type="warning" message={CONNECTION_NOT_EDITABLE_MESSAGE} />
+      </Flex>
+    );
+  }
 
   const defaultValues: Record<string, unknown> = {
     name: connection.name,

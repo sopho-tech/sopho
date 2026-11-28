@@ -10,4 +10,5 @@ pub const USER_ID_SPAN_FIELD: &str = "user_id";
 pub const TENANT_ID_SPAN_FIELD: &str = "tenant_id";
 pub const JOB_SPAN_FIELD: &str = "job";
 pub const SUGGESTED_QUESTION_REFRESH_JOB: &str = "suggested_question_refresh";
+pub const DEMO_DATA_RETRY_JOB: &str = "demo_data_retry";
 pub const EMAIL_SENDER_JOB: &str = "email_sender";

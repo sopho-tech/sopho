@@ -1,6 +1,6 @@
 use crate::authorization::dto::TenantContext;
 use crate::common::constants::UNKNOWN_CREATED_BY_FILTER_MESSAGE;
-use crate::common::error_codes::codes;
+use crate::common::error_codes::{ErrorCode, codes};
 use crate::common::errors::{ExecuteQueryError, ExecuteSqlError, GetDatabaseConnectionError};
 use crate::common::{AppState, CreatedByQuery};
 use crate::connection::constants::CONNECTION_NOT_FOUND_MESSAGE;
@@ -164,6 +164,13 @@ fn connection_error_http_response(
         ConnectionError::Refused(guard_error) => {
             database_service::connection_guard_error_response(&guard_error)
         }
+        ConnectionError::DemoConnectionNotChangeable => (
+            StatusCode::FORBIDDEN,
+            axum::Json(serde_json::json!({
+                "error": error.to_string(),
+                "error_code": ErrorCode::DemoConnectionNotChangeable.as_str(),
+            })),
+        ),
         ConnectionError::InvalidRequest(_) => (
             StatusCode::BAD_REQUEST,
             axum::Json(serde_json::json!({ "error": error.to_string() })),
