@@ -5,6 +5,7 @@ import {
   type RouteObject,
 } from "react-router";
 import { render } from "vitest-browser-react";
+import { TooltipProvider } from "src/components/design-system/TooltipProvider";
 import { useStore } from "src/store";
 
 const initialStoreState = useStore.getState();
@@ -28,7 +29,9 @@ export async function renderWithProviders({
   const router = createMemoryRouter(routes, { initialEntries: [initialPath] });
   const screen = await render(
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <TooltipProvider>
+        <RouterProvider router={router} />
+      </TooltipProvider>
     </QueryClientProvider>,
   );
   return { screen, router, queryClient };

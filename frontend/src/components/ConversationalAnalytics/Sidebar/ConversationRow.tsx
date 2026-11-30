@@ -1,5 +1,4 @@
-import { hoverHighlightTransition } from "src/components/design-system/animation";
-import { Flex, Icon, MotionFlex, Text } from "src/components/design-system";
+import { Flex, Icon, Text } from "src/components/design-system";
 import { Spinner } from "src/components/design-system/Spinner";
 import { ConversationDto } from "src/api/conversational_analytics";
 import { useConversationStream } from "src/components/ConversationalAnalytics/ConversationStreamContext";
@@ -37,7 +36,7 @@ export const ConversationRow = ({
   }, [navigate, conversation.id, toTenantPath]);
 
   return (
-    <MotionFlex
+    <Flex
       key={conversation.id}
       justifyContent="space-between"
       alignItems="center"
@@ -49,16 +48,15 @@ export const ConversationRow = ({
       as="li"
       backgroundColor="default"
       borderRadius="lg"
-      whileHover={{ backgroundColor: "var(--color-grey-200)" }}
-      transition={hoverHighlightTransition}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       onClick={handleClick}
       sx={{
         cursor: "pointer",
-        ...(isActive || menuOpen
-          ? { backgroundColor: "var(--color-grey-200)" }
+        ...(hovered || menuOpen
+          ? { backgroundColor: "var(--color-hover)" }
           : {}),
+        ...(isActive ? { backgroundColor: "var(--color-accent-wash)" } : {}),
       }}
     >
       <Flex alignItems="center" gap="xs" overflow="hidden">
@@ -93,6 +91,6 @@ export const ConversationRow = ({
           <Icon type="more_vert" color="grey" size="md" />
         </button>
       </ConversationActionsMenu>
-    </MotionFlex>
+    </Flex>
   );
 };

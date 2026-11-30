@@ -9,16 +9,20 @@
 
 .trigger {
   all: unset;
-  padding: 8px 12px;
-  outline: none;
+  padding: var(--space-xs) var(--space-sm);
   user-select: none;
   line-height: 1;
-  border-radius: 4px;
+  border-radius: var(--border-radius-md);
   color: var(--color-text);
   font-size: var(--button-size-normal);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.trigger:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: calc(-1 * var(--border-width-thick));
 }
 
 .trigger[data-highlighted],

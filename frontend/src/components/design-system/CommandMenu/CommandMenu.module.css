@@ -13,10 +13,9 @@
   width: 100%;
   padding: var(--space-xs);
   background: var(--color-background);
-  border-radius: var(--border-radius-xl);
+  border-radius: var(--border-radius-2xl);
   overflow: hidden;
   font-family: var(--font-family-primary);
-  border: var(--border-default-medium);
   box-shadow: var(--shadow-lg);
   transition: transform 100ms ease;
   outline: none;
@@ -25,10 +24,6 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: calc(var(--z-index-10) + 1);
-
-  .dark & {
-    background: var(--color-grey-900);
-  }
 }
 
 [cmdk-input] {
@@ -69,16 +64,13 @@
   cursor: pointer;
   height: var(--space-2xl);
   border-radius: var(--border-radius-lg);
-  font-size: var(--font-size);
+  font-size: var(--font-size-sm);
   display: flex;
   align-items: center;
   gap: var(--space-xs);
   padding: 0 var(--space-md);
   color: var(--color-text);
   user-select: none;
-  will-change: background, color;
-  transition: all 150ms ease;
-  transition-property: none;
 
   &[data-selected="true"] {
     background: var(--color-hover);
@@ -86,13 +78,12 @@
   }
 
   &[data-disabled="true"] {
-    color: var(--color-grey-400);
+    color: var(--color-text-disabled);
     cursor: not-allowed;
   }
 
   &:active {
-    transition-property: background;
-    background: var(--color-grey-300);
+    background: var(--color-pressed);
   }
 
   & + [cmdk-item] {
@@ -157,7 +148,7 @@
 }
 
 [cmdk-empty] {
-  font-size: var(--font-size);
+  font-size: var(--font-size-sm);
   display: flex;
   align-items: center;
   justify-content: center;

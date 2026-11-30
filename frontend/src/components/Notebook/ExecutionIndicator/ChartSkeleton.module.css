@@ -25,12 +25,7 @@
   flex: 1;
   min-width: 0;
   border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
-  background-image: linear-gradient(
-    180deg,
-    var(--color-grey-300) 0%,
-    var(--color-grey-200) 100%
-  );
-  background-size: 100% 200%;
+  background-color: var(--color-grey-300);
   animation: pulse 1.4s ease-in-out infinite;
 }
 

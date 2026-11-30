@@ -56,12 +56,12 @@ function getTextColor(color: TextColor | undefined): string | undefined {
   const colorMap: Record<TextColor, string | undefined> = {
     default: getCSSVariable("--color-text"),
     white: getCSSVariable("--color-background"),
-    subtle: getCSSVariable("--color-grey-500"),
-    disabled: getCSSVariable("--color-grey-500"),
-    error: getCSSVariable("--color-red-500"),
-    success: getCSSVariable("--color-green-500"),
-    warning: getCSSVariable("--color-grey-700"),
-    black: getCSSVariable("--color-grey-800"),
+    subtle: getCSSVariable("--color-text-tertiary"),
+    disabled: getCSSVariable("--color-text-disabled"),
+    error: getCSSVariable("--color-text-error"),
+    success: getCSSVariable("--color-text-success"),
+    warning: getCSSVariable("--color-text-warning"),
+    black: getCSSVariable("--color-text"),
   };
 
   return colorMap[color];

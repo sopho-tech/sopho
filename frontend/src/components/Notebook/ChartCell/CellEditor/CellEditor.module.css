@@ -2,7 +2,7 @@
   flex: 1.25;
   margin: var(--space-sm);
   padding: var(--space-md);
-  border-right: var(--border-width-thin) solid var(--color-grey-500);
+  border-right: var(--border-default-thin);
 }
 
 .formElements {

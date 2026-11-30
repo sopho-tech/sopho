@@ -1,5 +1,6 @@
 import * as RadixPopover from "@radix-ui/react-popover";
 import styles from "src/components/design-system/Popover/Popover.module.css";
+import overlayMotionStyles from "src/components/design-system/overlay_motion.module.css";
 
 export type PopoverRootProps = {
   children: React.ReactNode;
@@ -66,7 +67,7 @@ const PopoverContent = ({
 }: PopoverContentProps) => (
   <RadixPopover.Portal>
     <RadixPopover.Content
-      className={`${styles.content} ${className ?? ""}`}
+      className={`${styles.content} ${overlayMotionStyles.scaleOverlay} ${className ?? ""}`}
       side={side}
       align={align}
       sideOffset={sideOffset}

@@ -15,8 +15,8 @@
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--color-blue-500);
-  outline-offset: 2px;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
 }
 
 .content {
@@ -24,11 +24,13 @@
 }
 
 .content[data-state="open"] {
-  animation: slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1);
+  animation: slideDown var(--transition-duration-medium)
+    var(--transition-easing-out);
 }
 
 .content[data-state="closed"] {
-  animation: slideUp 300ms cubic-bezier(0.87, 0, 0.13, 1);
+  animation: slideUp var(--transition-duration-short)
+    var(--transition-easing-out);
 }
 
 @keyframes slideDown {

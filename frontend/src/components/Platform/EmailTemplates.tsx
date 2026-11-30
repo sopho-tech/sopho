@@ -23,6 +23,7 @@ import {
   HTML_EMAIL_FORMAT,
   TEXT_EMAIL_FORMAT,
 } from "src/components/Platform/constants";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 type EmailTemplateListItemProps = {
   emailTemplate: EmailTemplatePreviewDto;
@@ -123,14 +124,11 @@ export function EmailTemplates() {
 
   return (
     <Flex direction="column" gap="lg">
-      <Flex direction="column" gap="2xs">
-        <Heading accessibilityLevel={2} size="2xl" textColor="black">
-          Email templates
-        </Heading>
-        <Text fontSize="sm" color="subtle">
-          Preview all email templates.
-        </Text>
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="Email templates"
+        description="Preview all email templates."
+      />
       <Flex direction="row" alignItems="flex-start" gap="lg">
         <Box sx={EMAIL_TEMPLATE_LIST_STYLE}>
           <ActionList aria-label="Email templates">

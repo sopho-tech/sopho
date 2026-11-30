@@ -55,7 +55,7 @@ const STALE_OUTPUT_STYLE: React.CSSProperties = {
   opacity: 0.4,
   pointerEvents: "none",
   transition:
-    "opacity var(--transition-duration-short) var(--transition-easing-standard-decelerate)",
+    "opacity var(--transition-duration-short) var(--transition-easing-out)",
 };
 
 type DashboardChartProps = {

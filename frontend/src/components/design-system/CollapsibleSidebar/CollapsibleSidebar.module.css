@@ -79,35 +79,38 @@
   cursor: pointer;
   transition:
     background-color var(--transition-duration-short)
-      var(--transition-easing-standard-decelerate),
-    color var(--transition-duration-short)
-      var(--transition-easing-standard-decelerate),
-    transform var(--transition-duration-short)
-      var(--transition-easing-standard-decelerate);
+      var(--transition-easing-out),
+    color var(--transition-duration-short) var(--transition-easing-out),
+    transform var(--transition-duration-short) var(--transition-easing-out);
 }
 
 .row:hover {
-  background-color: var(--color-grey-200);
+  background-color: var(--color-hover);
   color: var(--color-text);
 }
 
 .row:focus-visible {
-  outline: var(--border-input-focus);
+  outline: var(--focus-outline);
+  outline-offset: calc(-1 * var(--border-width-thick));
 }
 
 .row:active {
-  transform: scale(0.96);
+  transform: scale(var(--motion-scale-press));
 }
 
 .row[data-active="true"] {
   background-color: var(--color-primary-200);
-  color: var(--color-text-on-accent);
+  color: var(--color-text);
   font-weight: var(--font-weight-medium);
+}
+
+.row[data-active="true"]:focus-visible {
+  outline-color: var(--color-action-primary);
 }
 
 .row[data-active="true"]:hover {
   background-color: var(--color-primary-300);
-  color: var(--color-text-on-accent);
+  color: var(--color-text);
 }
 
 .headerRow {

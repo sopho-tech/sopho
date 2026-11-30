@@ -5,7 +5,8 @@
   box-sizing: border-box;
   border-spacing: 0;
   border: var(--border-card);
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--border-radius-xl);
+  font-variant-numeric: tabular-nums;
   background-color: var(--color-grey-100);
   overflow: hidden;
 }
@@ -35,7 +36,7 @@
   background-color: var(--color-grey-200);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
-  color: var(--color-grey-700);
+  color: var(--color-text-tertiary);
 }
 
 .cell {
@@ -68,7 +69,7 @@
 
 .sortButton:hover,
 .sortButtonActive {
-  color: var(--color-grey-900);
+  color: var(--color-text);
 }
 
 .sortButton:focus-visible {
@@ -78,8 +79,6 @@
 
 .clickableRow {
   cursor: pointer;
-  transition-property: background-color;
-  transition-duration: 150ms;
 }
 
 .clickableRow:hover {
@@ -87,6 +86,6 @@
 }
 
 .clickableRow:focus-visible {
-  outline: 2px solid var(--color-primary-700);
-  outline-offset: -2px;
+  outline: var(--focus-outline);
+  outline-offset: calc(-1 * var(--border-width-thick));
 }

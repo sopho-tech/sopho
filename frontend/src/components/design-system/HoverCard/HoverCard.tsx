@@ -1,5 +1,6 @@
 import * as RadixHoverCard from "@radix-ui/react-hover-card";
 import styles from "src/components/design-system/HoverCard/HoverCard.module.css";
+import overlayMotionStyles from "src/components/design-system/overlay_motion.module.css";
 
 export type HoverCardRootProps = {
   children: React.ReactNode;
@@ -66,7 +67,7 @@ const HoverCardContent = ({
 }: HoverCardContentProps) => (
   <RadixHoverCard.Portal>
     <RadixHoverCard.Content
-      className={`${styles.content} ${className ?? ""}`}
+      className={`${styles.content} ${overlayMotionStyles.scaleOverlay} ${className ?? ""}`}
       side={side}
       align={align}
       sideOffset={sideOffset}

@@ -1,9 +1,10 @@
 .content {
   background-color: var(--color-background);
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--border-radius-xl);
   padding: var(--space-2xs);
   box-shadow: var(--shadow-md);
   z-index: var(--z-index-10);
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
 }
 
 .minWidthOfTrigger {
@@ -17,7 +18,7 @@
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-xs);
-  border-radius: var(--border-radius-md);
+  border-radius: var(--border-radius-lg);
   font-size: var(--font-size-sm);
   color: var(--color-text);
   cursor: pointer;
@@ -26,7 +27,7 @@
 
 .item:hover,
 .item[data-highlighted] {
-  background-color: var(--color-grey-200);
+  background-color: var(--color-hover);
   outline: none;
 }
 
@@ -50,7 +51,7 @@
   flex-direction: column;
   gap: var(--space-3xs);
   padding: var(--space-xs);
-  border-radius: var(--border-radius-md);
+  border-radius: var(--border-radius-lg);
   cursor: pointer;
   user-select: none;
 }
@@ -58,7 +59,7 @@
 .itemWithDescription:hover,
 .itemWithDescription[data-highlighted],
 .itemWithDescription.highlighted {
-  background-color: var(--color-grey-200);
+  background-color: var(--color-hover);
   outline: none;
 }
 
@@ -75,7 +76,7 @@
 
 .itemDescription {
   font-size: var(--font-size-xs);
-  color: var(--color-grey-600);
+  color: var(--color-text-tertiary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

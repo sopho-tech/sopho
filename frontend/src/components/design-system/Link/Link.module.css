@@ -11,11 +11,6 @@
   text-underline-offset: var(--space-3xs);
 }
 
-.link:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
 .fontSizeXs {
   font-size: var(--font-size-xs);
 }

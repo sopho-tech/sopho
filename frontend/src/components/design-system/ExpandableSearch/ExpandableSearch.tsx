@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MotionBox } from "src/components/design-system/MotionBox";
 import { IconButton } from "src/components/design-system/IconButton";
 import { Input } from "src/components/design-system/Input/Input";
-import { Duration, EASE } from "src/components/design-system/animation";
+import { Duration, EASE_OUT } from "src/components/design-system/animation";
 import styles from "src/components/design-system/ExpandableSearch/ExpandableSearch.module.css";
 
 export type ExpandableSearchProps = {
@@ -56,8 +56,8 @@ export function ExpandableSearch({
   };
 
   const transition = {
-    duration: Duration.NORMAL,
-    ease: EASE,
+    duration: Duration.MEDIUM,
+    ease: EASE_OUT,
   };
 
   return (

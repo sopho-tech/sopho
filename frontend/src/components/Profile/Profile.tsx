@@ -14,6 +14,7 @@ import {
   ACCOUNT_TABLE_COLUMNS,
   PROFILE_PAGE_STYLE,
 } from "src/components/Profile/constants";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 function AccountDetail({ label, value }: { label: string; value: string }) {
   return (
@@ -47,30 +48,24 @@ export function Profile() {
       overflow="scrollY"
     >
       <Flex direction="column" gap="xl" width="100%" sx={PROFILE_PAGE_STYLE}>
-        <Flex
-          direction="row"
-          justifyContent="space-between"
-          alignItems="flex-start"
-          gap="md"
-        >
-          <Flex direction="column" gap="2xs">
-            <Heading accessibilityLevel={2} size="2xl" textColor="black">
-              Profile
-            </Heading>
-            <Text fontSize="sm" color="subtle">
-              Your account details and how you sign in.
-            </Text>
-          </Flex>
-          <Button
-            label="Sign out"
-            leadingIconName="logout"
-            shape="rectangle"
-            size="sm"
-            backgroundColor="white"
-            onClick={handleSignOut}
-            disabled={signOut.isPending}
-          />
-        </Flex>
+        <PageHeader
+          headingLevel={2}
+          title="Profile"
+          description="Your account details and how you sign in."
+          actions={
+            <>
+              <Button
+                label="Sign out"
+                leadingIconName="logout"
+                shape="rectangle"
+                size="sm"
+                backgroundColor="white"
+                onClick={handleSignOut}
+                disabled={signOut.isPending}
+              />
+            </>
+          }
+        />
         {signOut.error && (
           <BannerSlim type="error" message={signOut.error.message} />
         )}

@@ -1,0 +1,38 @@
+.pulsingText {
+  display: inline-flex;
+  color: var(--color-text-tertiary);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.fontSizeXs {
+  font-size: var(--font-size-xs);
+}
+
+.fontSizeSm {
+  font-size: var(--font-size-sm);
+}
+
+.fontSizeBase {
+  font-size: var(--font-size-base);
+}
+
+.fontSizeLg {
+  font-size: var(--font-size-lg);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsingText {
+    animation: none;
+  }
+}

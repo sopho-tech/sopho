@@ -1,29 +1,23 @@
-import StatusBadgeStyles from "src/components/StatusBadge/StatusBadge.module.css";
+import {
+  Badge,
+  type BadgeProps,
+} from "src/components/design-system/Badge/Badge";
 import { StatusType } from "src/components/Connection/dto";
 
-interface StatusBadgeProps {
+type StatusBadgeProps = {
   status: StatusType;
   text: string;
-}
+};
+
+const badgeVariantByStatus: Record<
+  StatusType,
+  NonNullable<BadgeProps["variant"]>
+> = {
+  [StatusType.Active]: "green",
+  [StatusType.Inactive]: "subtle",
+  [StatusType.Failed]: "red",
+};
 
 export function StatusBadge({ status, text }: StatusBadgeProps) {
-  let statusSpecificClass = StatusBadgeStyles.default;
-
-  switch (status) {
-    case StatusType.Active:
-      statusSpecificClass = StatusBadgeStyles.active;
-      break;
-    case StatusType.Inactive:
-      statusSpecificClass = StatusBadgeStyles.inactive;
-      break;
-    case StatusType.Failed:
-      statusSpecificClass = StatusBadgeStyles.failed;
-      break;
-  }
-
-  return (
-    <div className={`${StatusBadgeStyles.base} ${statusSpecificClass}`}>
-      {text}
-    </div>
-  );
+  return <Badge variant={badgeVariantByStatus[status]}>{text}</Badge>;
 }

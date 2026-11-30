@@ -7,7 +7,6 @@ import {
   GridItem,
   Heading,
   Separator,
-  Text,
 } from "src/components/design-system";
 import { SourceTypeEnum } from "src/constants/database_types";
 import styles from "src/components/Connection/ConnectionNew/ConnectionNew.module.css";
@@ -25,6 +24,7 @@ import { useStore } from "src/store";
 import { useNavigate } from "react-router";
 import { APP_ROUTES } from "src/constants/app_routes";
 import { useTenantPath } from "src/utils/tenant";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 export function ConnectionNew() {
   const [sourceType, setSourceType] = useState<string | null>(null);
@@ -78,29 +78,23 @@ export function ConnectionNew() {
 
   return (
     <Flex flex="grow" direction="column" gap="lg" width="100%">
-      <Flex
-        direction="row"
-        justifyContent="space-between"
-        alignItems="flex-start"
-        gap="md"
-      >
-        <Flex direction="column" gap="2xs">
-          <Heading accessibilityLevel={2} size="2xl" textColor="black">
-            New Connection
-          </Heading>
-          <Text fontSize="sm" color="subtle">
-            Connect a new data source to your tenant.
-          </Text>
-        </Flex>
-        <Button
-          label="Go back to Settings"
-          size="md"
-          backgroundColor="accent"
-          shape="rectangle"
-          leadingIconName="chevron_left"
-          onClick={handleBack}
-        ></Button>
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="New Connection"
+        description="Connect a new data source to your tenant."
+        actions={
+          <>
+            <Button
+              label="Go back to Settings"
+              size="md"
+              backgroundColor="accent"
+              shape="rectangle"
+              leadingIconName="chevron_left"
+              onClick={handleBack}
+            ></Button>
+          </>
+        }
+      />
       <Form
         onSubmit={onSubmitHandler}
         onChange={onChangeHandler}

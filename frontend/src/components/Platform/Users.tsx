@@ -6,7 +6,6 @@ import {
   Box,
   DropdownMenu,
   Flex,
-  Heading,
   IconButton,
   Input,
   Table,
@@ -36,6 +35,7 @@ import {
 } from "src/components/Platform/constants";
 import { FIRST_PAGE } from "src/constants/pagination";
 import { useDebouncedValue } from "src/utils/hooks";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 function tenantsWithoutOwnerMessage(tenants: TenantSummaryDto[]): string {
   const tenantNames = tenants.map((tenant) => tenant.tenant_name).join(", ");
@@ -343,14 +343,11 @@ export function Users() {
 
   return (
     <Flex direction="column" gap="lg">
-      <Flex direction="column" gap="2xs">
-        <Heading accessibilityLevel={2} size="2xl" textColor="black">
-          Users
-        </Heading>
-        <Text fontSize="sm" color="subtle">
-          Manage users across all tenants.
-        </Text>
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="Users"
+        description="Manage users across all tenants."
+      />
       <Box sx={SEARCH_INPUT_STYLE}>
         <Input
           value={searchText}

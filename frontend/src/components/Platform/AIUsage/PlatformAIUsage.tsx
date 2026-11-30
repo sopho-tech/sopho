@@ -5,7 +5,6 @@ import { EmptyState } from "src/components/EmptyState";
 import {
   BannerSlim,
   Flex,
-  Heading,
   SegmentedControl,
   Select,
   Text,
@@ -24,6 +23,7 @@ import {
   searchWithoutUsageList,
   useUsageRange,
 } from "src/components/Settings/AIUsage/hooks";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 export function PlatformAIUsage() {
   const navigate = useNavigate();
@@ -46,38 +46,35 @@ export function PlatformAIUsage() {
 
   return (
     <Flex direction="column" gap="lg">
-      <Flex
-        direction="row"
-        justifyContent="space-between"
-        alignItems="flex-start"
-        gap="md"
-      >
-        <Flex direction="column" gap="2xs">
-          <Heading accessibilityLevel={2} size="2xl" textColor="black">
-            Platform AI Usage
-          </Heading>
-          <Text fontSize="sm" color="subtle">
-            {PLATFORM_USAGE_DESCRIPTION}
-          </Text>
-        </Flex>
-        <Flex direction="column" alignItems="flex-end" gap="2xs">
-          <Select value={lastDayCount} onValueChange={changeUsageRange}>
-            <Select.Trigger aria-label="Date range" />
-            <Select.Content>
-              {RANGE_OPTIONS.map((rangeOption) => (
-                <Select.Item key={rangeOption.value} value={rangeOption.value}>
-                  {rangeOption.label}
-                </Select.Item>
-              ))}
-            </Select.Content>
-          </Select>
-          {summary.data && (
-            <Text fontSize="xs" color="subtle">
-              {`${formatUtcDay(summary.data.from)} to ${formatUtcDay(summary.data.to)}`}
-            </Text>
-          )}
-        </Flex>
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="Platform AI Usage"
+        description={PLATFORM_USAGE_DESCRIPTION}
+        actions={
+          <>
+            <Flex direction="column" alignItems="flex-end" gap="2xs">
+              <Select value={lastDayCount} onValueChange={changeUsageRange}>
+                <Select.Trigger aria-label="Date range" />
+                <Select.Content>
+                  {RANGE_OPTIONS.map((rangeOption) => (
+                    <Select.Item
+                      key={rangeOption.value}
+                      value={rangeOption.value}
+                    >
+                      {rangeOption.label}
+                    </Select.Item>
+                  ))}
+                </Select.Content>
+              </Select>
+              {summary.data && (
+                <Text fontSize="xs" color="subtle">
+                  {`${formatUtcDay(summary.data.from)} to ${formatUtcDay(summary.data.to)}`}
+                </Text>
+              )}
+            </Flex>
+          </>
+        }
+      />
       {summary.data && !summary.data.is_platform_ai_on && (
         <BannerSlim type="info" message={PLATFORM_AI_OFF_NOTICE} />
       )}

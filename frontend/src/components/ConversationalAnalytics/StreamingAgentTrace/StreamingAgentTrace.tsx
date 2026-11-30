@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Flex, Box, ShimmeringText, Text } from "src/components/design-system";
+import { Flex, Box, PulsingText, Text } from "src/components/design-system";
 import {
   IN_PROGRESS_EVENTS,
   extractChartData,
@@ -80,7 +80,7 @@ export function StreamingAgentTrace({
       <Box width="100%">
         <Flex alignItems="center" gap="xs" paddingY="xs" paddingX="sm">
           {isStreaming ? (
-            <ShimmeringText text={statusText} fontSize="sm" />
+            <PulsingText text={statusText} fontSize="sm" />
           ) : (
             <Text fontSize="sm" color="darkGrey">
               Explanation

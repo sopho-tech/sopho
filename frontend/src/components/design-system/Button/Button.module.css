@@ -2,10 +2,18 @@
   align-items: center;
   align-content: center;
   display: flex;
+  box-sizing: border-box;
+  border: var(--border-width-thin) var(--border-style-solid) transparent;
   border-radius: var(--border-radius-lg);
   width: fit-content;
-  box-shadow: var(--shadow-2xs);
   gap: var(--space-2xs);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--transition-duration-fast)
+      var(--transition-easing-default),
+    border-color var(--transition-duration-fast)
+      var(--transition-easing-default),
+    scale var(--transition-duration-fast) var(--transition-easing-out);
 }
 
 .button:disabled {
@@ -13,13 +21,12 @@
   opacity: var(--opacity-disabled);
 }
 
-.button:hover:not(:disabled) {
-  box-shadow: var(--shadow-xs);
+.button:active:not(:disabled) {
+  scale: var(--motion-scale-press);
 }
 
 .fullWidth {
   width: 100%;
-  box-sizing: border-box;
 }
 
 .contentCenter {
@@ -33,121 +40,118 @@
 }
 
 .sizeSm {
-  padding: var(--space-2xs) var(--space-xs) var(--space-2xs) var(--space-xs);
+  min-height: var(--control-height-sm);
+  padding: var(--space-3xs) var(--control-padding-x-sm);
   font-size: var(--font-size-sm);
 }
 
 .sizeMd {
-  padding: var(--space-2xs) var(--space-md) var(--space-2xs) var(--space-md);
-  font-size: var(--font-size-base);
+  min-height: var(--control-height-md);
+  padding: var(--space-2xs) var(--control-padding-x-md);
+  font-size: var(--font-size-sm);
 }
 
 .sizeLg {
-  padding: var(--space-md);
+  min-height: var(--control-height-lg);
+  padding: var(--space-2xs) var(--control-padding-x-lg);
   font-size: var(--font-size-base);
 }
 
 .accent {
-  background-color: var(--color-primary-300);
+  background-color: var(--color-action-primary);
 }
 
-.accent:hover {
-  background-color: var(--color-primary-400);
+.accent:hover:not(:disabled) {
+  background-color: var(--color-action-primary-hover);
 }
 
-.accent:active {
-  background-color: var(--color-primary-200);
-  box-shadow: none;
+.accent:active:not(:disabled) {
+  background-color: var(--color-action-primary-active);
 }
 
 .green {
   background-color: var(--color-green-400);
-  box-shadow: var(--shadow-green-inset), var(--shadow-xs);
 }
 
-.green:hover {
+.green:hover:not(:disabled) {
   background-color: var(--color-green-500);
 }
 
-.green:active {
+.green:active:not(:disabled) {
   background-color: var(--color-green-300);
-  box-shadow: none;
 }
 
 .red {
-  background-color: var(--color-red-500);
+  background-color: var(--color-action-destructive);
 }
 
-.red:hover {
-  background-color: var(--color-red-600);
+.red:hover:not(:disabled) {
+  background-color: var(--color-action-destructive-hover);
 }
 
-.red:active {
-  background-color: var(--color-red-700);
+.red:active:not(:disabled) {
+  background-color: var(--color-red-800);
 }
 
 .lightgrey {
   background-color: var(--color-grey-200);
 }
 
-.lightgrey:hover {
+.lightgrey:hover:not(:disabled) {
   background-color: var(--color-grey-300);
 }
 
-.lightgrey:active {
-  background-color: var(--color-grey-200);
+.lightgrey:active:not(:disabled) {
+  background-color: var(--color-grey-400);
 }
 
 .grey {
   background-color: var(--color-grey-500);
 }
 
-.grey:hover {
+.grey:hover:not(:disabled) {
   background-color: var(--color-grey-600);
 }
 
-.grey:active {
+.grey:active:not(:disabled) {
   background-color: var(--color-grey-700);
 }
 
 .ghost {
   background-color: transparent;
-  box-shadow: none;
-  outline: none;
 }
 
-.ghost:hover {
-  background-color: var(--color-grey-200);
-  box-shadow: none;
+.ghost:hover:not(:disabled) {
+  background-color: var(--color-hover);
 }
 
-.ghost:active {
-  background-color: var(--color-grey-300);
-  box-shadow: none;
+.ghost:active:not(:disabled) {
+  background-color: var(--color-pressed);
 }
 
 .transparent {
   background-color: transparent;
-  outline: var(--border-default-medium);
+  border-color: var(--color-line-strong);
 }
 
-.transparent:hover {
-  background-color: var(--color-grey-400);
+.transparent:hover:not(:disabled) {
+  background-color: var(--color-hover);
+  border-color: var(--color-line-hover);
 }
 
-.transparent:active {
-  background-color: var(--color-grey-300);
+.transparent:active:not(:disabled) {
+  background-color: var(--color-pressed);
 }
 
 .white {
   background-color: var(--color-background);
+  border-color: var(--color-line-strong);
   color: var(--color-text);
-  box-shadow: var(--shadow-outline);
 }
 
 .white:hover:not(:disabled) {
   background-color: var(--color-grey-200);
-  box-shadow: var(--shadow-outline);
+  border-color: var(--color-line-hover);
 }
 
 .white:active:not(:disabled) {

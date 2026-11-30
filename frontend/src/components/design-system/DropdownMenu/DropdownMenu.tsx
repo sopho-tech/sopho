@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import { IconType } from "src/components/design-system/datatypes";
 import { Icon } from "src/components/design-system/Icon";
 import styles from "src/components/design-system/DropdownMenu/DropdownMenu.module.css";
+import overlayMotionStyles from "src/components/design-system/overlay_motion.module.css";
 
 export type DropdownMenuItem = {
   icon?: IconType;
@@ -49,6 +50,7 @@ type DropdownMenuContentProps = {
   alignOffset?: number;
   preventAutoFocus?: boolean;
   minWidthOfTrigger?: boolean;
+  motion?: "scale" | "none";
 };
 
 function DropdownMenuContent({
@@ -59,6 +61,7 @@ function DropdownMenuContent({
   alignOffset,
   preventAutoFocus = false,
   minWidthOfTrigger = false,
+  motion = "scale",
 }: DropdownMenuContentProps) {
   const autoFocusProps = preventAutoFocus
     ? {
@@ -70,6 +73,7 @@ function DropdownMenuContent({
     <RadixDropdownMenu.Portal>
       <RadixDropdownMenu.Content
         className={classNames(styles.content, {
+          [overlayMotionStyles.scaleOverlay]: motion === "scale",
           [styles.minWidthOfTrigger]: minWidthOfTrigger,
         })}
         align={align}

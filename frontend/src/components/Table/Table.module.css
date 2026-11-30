@@ -18,7 +18,6 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  box-shadow: var(--shadow);
 }
 
 .tableHeaderCell,

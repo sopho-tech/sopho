@@ -8,7 +8,7 @@
 }
 
 .default {
-  color: var(--color-grey-900);
+  color: var(--color-text);
 }
 
 .white {
@@ -16,31 +16,31 @@
 }
 
 .subtle {
-  color: var(--color-grey-500);
+  color: var(--color-text-tertiary);
 }
 
 .darkGrey {
-  color: var(--color-grey-700);
+  color: var(--color-text-secondary);
 }
 
 .disabled {
-  color: var(--font-color-disabled);
+  color: var(--color-text-disabled);
 }
 
 .error {
-  color: var(--color-red-500);
+  color: var(--color-text-error);
 }
 
 .success {
-  color: var(--color-green-600);
+  color: var(--color-text-success);
 }
 
 .warning {
-  color: var(--color-yellow-700);
+  color: var(--color-text-warning);
 }
 
 .black {
-  color: var(--color-grey-900);
+  color: var(--color-text);
 }
 
 .fontSizeXs {

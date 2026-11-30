@@ -35,11 +35,12 @@
 }
 
 .rowButton[aria-current="true"] {
-  background-color: var(--color-primary-200);
+  background-color: var(--color-primary-100);
 }
 
 .rowButton:focus-visible {
-  box-shadow: inset var(--focus-ring);
+  outline: var(--focus-outline);
+  outline-offset: calc(-1 * var(--border-width-thick));
 }
 
 .text {
@@ -59,7 +60,7 @@
 
 .description {
   font-size: var(--font-size-xs);
-  color: var(--color-grey-600);
+  color: var(--color-text-tertiary);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -70,5 +71,13 @@
   align-items: center;
   gap: var(--space-xs);
   flex-shrink: 0;
-  color: var(--color-grey-600);
+  color: var(--color-text-tertiary);
+}
+
+.rowButton[aria-current="true"] .description {
+  color: var(--color-text-secondary);
+}
+
+.rowButton[aria-current="true"] .trailing {
+  color: var(--color-text-secondary);
 }
