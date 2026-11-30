@@ -103,7 +103,7 @@
 
 .rejectedLabel {
   font-weight: var(--font-weight-medium);
-  color: var(--color-grey-600);
+  color: var(--color-text-tertiary);
   margin-bottom: var(--space-2xs);
 }
 

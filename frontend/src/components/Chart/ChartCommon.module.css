@@ -10,7 +10,6 @@
   display: flex;
   flex-direction: column;
   border-radius: var(--border-radius-xl);
-  border: var(--border-default-medium);
   background-color: var(--color-grey-100);
   box-shadow: var(--shadow-lg);
   padding: var(--space-sm) var(--space-md);
@@ -42,7 +41,7 @@
 }
 
 .chartLabel {
-  color: var(--color-grey-600);
+  color: var(--color-text-tertiary);
 }
 
 .chartValue {

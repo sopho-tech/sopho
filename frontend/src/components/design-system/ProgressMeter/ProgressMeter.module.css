@@ -32,7 +32,7 @@
   height: 100%;
   border-radius: var(--border-radius-full);
   transition: width var(--transition-duration-short)
-    var(--transition-easing-standard-decelerate);
+    var(--transition-easing-out);
 }
 
 .green {
@@ -51,7 +51,7 @@
   min-width: 4ch;
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
-  color: var(--color-grey-700);
+  color: var(--color-text-secondary);
   text-align: end;
 }
 

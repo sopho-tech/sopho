@@ -1,48 +1,13 @@
 .content {
-  border-radius: var(--border-radius-lg);
-  border: var(--border-default-medium);
-  background-color: var(--color-grey-100);
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--border-radius-xl);
+  background-color: var(--color-background);
+  box-shadow: var(--shadow-md);
   padding: var(--space-sm);
   max-width: 20rem;
-  z-index: 40;
-  animation-duration: 200ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
+  z-index: var(--z-index-floating);
+  transform-origin: var(--radix-hover-card-content-transform-origin);
 }
 
 .content:focus-visible {
   outline: none;
-}
-
-.content[data-state="open"][data-side="top"] {
-  animation-name: hoverCardSlideDown;
-}
-
-.content[data-state="open"][data-side="bottom"] {
-  animation-name: hoverCardSlideUp;
-}
-
-@keyframes hoverCardSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hoverCardSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }

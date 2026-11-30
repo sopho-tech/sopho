@@ -93,6 +93,7 @@ export function InlineEdit({
             iconSize="md"
             onClick={handleAccept}
             tooltip={{ text: "Save" }}
+            size="sm"
             className={styles.iconButtonBordered}
           />
           <IconButton
@@ -102,6 +103,7 @@ export function InlineEdit({
             iconSize="md"
             onClick={handleReject}
             tooltip={{ text: "Cancel" }}
+            size="sm"
             className={styles.iconButtonBordered}
           />
         </Flex>

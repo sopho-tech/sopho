@@ -1,10 +1,9 @@
-import { Duration, EASE, Scale } from "src/components/design-system/animation";
+import styles from "src/components/design-system/Card/Card.module.css";
 import { Flex } from "src/components/design-system/Flex";
 import {
   AccessibilityLevel,
   Heading,
 } from "src/components/design-system/Heading/Heading";
-import { MotionFlex } from "src/components/design-system/MotionFlex";
 import { useContext, createContext } from "react";
 
 type CardVariant = "outline" | "ghost" | "filled";
@@ -33,21 +32,21 @@ const CardRoot = ({
   const contextValue = {
     variant: variant,
   };
+  const cardClassName = [
+    styles.card,
+    onClick ? styles.interactive : undefined,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <CardContext value={contextValue}>
-      <MotionFlex
+      <Flex
         onClick={onClick}
-        whileHover={{ scale: Scale.HOVER }}
-        whileTap={{ scale: Scale.TAP }}
-        transition={{
-          duration: Duration.FAST,
-          ease: EASE,
-        }}
-        sx={{ cursor: "pointer", ...sx }}
-        className={className}
+        sx={sx}
+        className={cardClassName}
         backgroundColor="default"
-        border="default"
-        borderRadius="lg"
+        borderRadius="xl"
         paddingX="xl"
         paddingY="md"
         direction="column"
@@ -56,7 +55,7 @@ const CardRoot = ({
         justifyContent="space-between"
       >
         {children}
-      </MotionFlex>
+      </Flex>
     </CardContext>
   );
 };

@@ -5,7 +5,6 @@ import {
   Button,
   DropdownMenu,
   Flex,
-  Heading,
   IconButton,
   Table,
   Text,
@@ -31,6 +30,7 @@ import {
 import { TenantSuspensionDialog } from "src/components/Platform/TenantSuspensionDialog";
 import { PLATFORM_PERMISSIONS } from "src/constants/platform_permissions";
 import { formatDate } from "src/utils/timestamp_utils";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 type TenantRowProps = {
   tenant: PlatformTenantDto;
@@ -209,29 +209,23 @@ export function Tenants() {
 
   return (
     <Flex direction="column" gap="lg">
-      <Flex
-        direction="row"
-        justifyContent="space-between"
-        alignItems="flex-start"
-        gap="md"
-      >
-        <Flex direction="column" gap="2xs">
-          <Heading accessibilityLevel={2} size="2xl" textColor="black">
-            Tenants
-          </Heading>
-          <Text fontSize="sm" color="subtle">
-            {TENANTS_PAGE_DESCRIPTION}
-          </Text>
-        </Flex>
-        <Button
-          label="Create tenant"
-          leadingIconName="add"
-          shape="rectangle"
-          size="sm"
-          backgroundColor="accent"
-          onClick={handleOpenCreate}
-        />
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="Tenants"
+        description={TENANTS_PAGE_DESCRIPTION}
+        actions={
+          <>
+            <Button
+              label="Create tenant"
+              leadingIconName="add"
+              shape="rectangle"
+              size="sm"
+              backgroundColor="accent"
+              onClick={handleOpenCreate}
+            />
+          </>
+        }
+      />
       {notice && <BannerSlim type="success" message={notice} />}
       {canListTenants && <TenantsTable />}
       {isCreating && (

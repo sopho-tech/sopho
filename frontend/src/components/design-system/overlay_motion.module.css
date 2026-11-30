@@ -1,0 +1,82 @@
+.scaleOverlay[data-state="open"] {
+  animation: overlayEnter var(--transition-duration-short)
+    var(--transition-easing-out);
+}
+
+.scaleOverlay[data-state="closed"] {
+  animation: overlayExit var(--transition-duration-fast)
+    var(--transition-easing-out);
+}
+
+.dialogOverlay[data-state="open"] {
+  animation: overlayEnter var(--transition-duration-medium)
+    var(--transition-easing-out);
+}
+
+.dialogOverlay[data-state="closed"] {
+  animation: overlayExit var(--transition-duration-short)
+    var(--transition-easing-out);
+}
+
+.backdrop[data-state="open"] {
+  animation: fadeEnter var(--transition-duration-short)
+    var(--transition-easing-out);
+}
+
+.backdrop[data-state="closed"] {
+  animation: fadeExit var(--transition-duration-short)
+    var(--transition-easing-out);
+}
+
+.tooltip[data-state="delayed-open"] {
+  animation: fadeEnter var(--transition-duration-fast)
+    var(--transition-easing-out);
+}
+
+.tooltip[data-state="delayed-open"][data-side="top"] {
+  --enter-translate: 0 var(--motion-offset);
+}
+
+.tooltip[data-state="delayed-open"][data-side="bottom"] {
+  --enter-translate: 0 calc(-1 * var(--motion-offset));
+}
+
+.tooltip[data-state="delayed-open"][data-side="left"] {
+  --enter-translate: var(--motion-offset) 0;
+}
+
+.tooltip[data-state="delayed-open"][data-side="right"] {
+  --enter-translate: calc(-1 * var(--motion-offset)) 0;
+}
+
+.tooltip[data-state="closed"] {
+  animation: fadeExit var(--transition-duration-instant)
+    var(--transition-easing-out);
+}
+
+@keyframes overlayEnter {
+  from {
+    opacity: 0;
+    scale: var(--motion-scale-from);
+  }
+}
+
+@keyframes overlayExit {
+  to {
+    opacity: 0;
+    scale: var(--motion-scale-from);
+  }
+}
+
+@keyframes fadeEnter {
+  from {
+    opacity: 0;
+    translate: var(--enter-translate, 0 0);
+  }
+}
+
+@keyframes fadeExit {
+  to {
+    opacity: 0;
+  }
+}

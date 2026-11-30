@@ -31,7 +31,7 @@
   .revealOnHover {
     opacity: 0;
     transition: opacity var(--transition-duration-short)
-      var(--transition-easing-standard-decelerate);
+      var(--transition-easing-out);
   }
 
   .revealChildrenOnHover:hover .revealOnHover,

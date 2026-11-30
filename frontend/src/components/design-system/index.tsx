@@ -52,6 +52,7 @@ export type {
 export { Pagination } from "src/components/design-system/Pagination";
 export type { PaginationProps } from "src/components/design-system/Pagination";
 export { ToolTip } from "src/components/design-system/ToolTip";
+export { TooltipProvider } from "src/components/design-system/TooltipProvider";
 export type { ToolTipProps } from "src/components/design-system/ToolTip";
 export { SearchBar } from "src/components/design-system/SearchBar";
 export { ExpandableSearch } from "src/components/design-system/ExpandableSearch";
@@ -93,7 +94,7 @@ export type {
   PopoverContentProps,
 } from "src/components/design-system/Popover";
 export { Spinner } from "src/components/design-system/Spinner";
-export { ShimmeringText } from "src/components/design-system/ShimmeringText";
+export { PulsingText } from "src/components/design-system/PulsingText";
 export { SectionLayout } from "src/components/design-system/SectionLayout";
 export type {
   SectionLayoutProps,

@@ -8,35 +8,32 @@ import {
   IconType,
 } from "src/components/design-system/datatypes";
 import styles from "src/components/design-system/Button/Button.module.css";
-import { motion, type HTMLMotionProps } from "motion/react";
-import { Scale, Duration, EASE } from "src/components/design-system/animation";
 
 type ButtonProps = Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
-  keyof HTMLMotionProps<"button">
-> &
-  Omit<HTMLMotionProps<"button">, "children"> & {
-    leadingIconName?: IconType;
-    leadingImage?: { src: string; alt: string };
-    trailingIconName?: IconType;
-    label: string;
-    shape: "pill" | "rectangle" | "square" | "circle";
-    backgroundColor:
-      | "accent"
-      | "green"
-      | "red"
-      | "lightgrey"
-      | "grey"
-      | "transparent"
-      | "ghost"
-      | "white";
-    fullWidth?: boolean;
-    contentAlignment?: "start" | "center";
-    size: ButtonSize;
-    type?: ButtonType;
-    emphasis?: ButtonEmphasis;
-    ref?: React.Ref<HTMLButtonElement>;
-  };
+  "children"
+> & {
+  leadingIconName?: IconType;
+  leadingImage?: { src: string; alt: string };
+  trailingIconName?: IconType;
+  label: string;
+  shape: "pill" | "rectangle" | "square" | "circle";
+  backgroundColor:
+    | "accent"
+    | "green"
+    | "red"
+    | "lightgrey"
+    | "grey"
+    | "transparent"
+    | "ghost"
+    | "white";
+  fullWidth?: boolean;
+  contentAlignment?: "start" | "center";
+  size: ButtonSize;
+  type?: ButtonType;
+  emphasis?: ButtonEmphasis;
+  ref?: React.Ref<HTMLButtonElement>;
+};
 
 function getTextColor(backgroundColor: string) {
   switch (backgroundColor) {
@@ -55,7 +52,7 @@ function getTextColor(backgroundColor: string) {
 
 const buttonSizeToFontSize = {
   sm: "sm",
-  md: "base",
+  md: "sm",
   lg: "base",
 } as const;
 
@@ -89,7 +86,7 @@ export const Button = ({
       : "white";
 
   return (
-    <motion.button
+    <button
       {...restProps}
       ref={ref}
       type={type}
@@ -98,12 +95,6 @@ export const Button = ({
       data-emphasis={emphasis}
       className={`${styles.button} ${sizeClassName} ${backgroundColorClassName} ${fullWidthClassName} ${contentAlignmentClassName}`}
       onClick={onClick}
-      whileHover={disabled ? undefined : { scale: Scale.HOVER }}
-      whileTap={disabled ? undefined : { scale: Scale.TAP }}
-      transition={{
-        duration: Duration.FAST,
-        ease: EASE,
-      }}
     >
       {leadingIconName && (
         <Icon type={leadingIconName} color={iconColor}></Icon>
@@ -121,6 +112,6 @@ export const Button = ({
       {trailingIconName && (
         <Icon type={trailingIconName} color={iconColor}></Icon>
       )}
-    </motion.button>
+    </button>
   );
 };

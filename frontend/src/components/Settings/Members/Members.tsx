@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router";
-import { BannerSlim, Flex, Heading, Text } from "src/components/design-system";
+import { BannerSlim, Flex } from "src/components/design-system";
 import {
   MemberDto,
   useRemoveMember,
@@ -14,6 +14,7 @@ import { InvitePeopleButton } from "src/components/Settings/Members/InvitePeople
 import { MembersTable } from "src/components/Settings/Members/MembersTable";
 import { RemoveMemberDialog } from "src/components/Settings/Members/RemoveMemberDialog";
 import { useTenantPath } from "src/utils/tenant";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 export function Members() {
   const navigate = useNavigate();
@@ -70,22 +71,16 @@ export function Members() {
 
   return (
     <Flex direction="column" gap="lg">
-      <Flex
-        direction="row"
-        justifyContent="space-between"
-        alignItems="flex-start"
-        gap="md"
-      >
-        <Flex direction="column" gap="2xs">
-          <Heading accessibilityLevel={2} size="2xl" textColor="black">
-            Members
-          </Heading>
-          <Text fontSize="sm" color="subtle">
-            Manage the members of this tenant.
-          </Text>
-        </Flex>
-        <InvitePeopleButton onInvited={handleInvited} />
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="Members"
+        description="Manage the members of this tenant."
+        actions={
+          <>
+            <InvitePeopleButton onInvited={handleInvited} />
+          </>
+        }
+      />
       {failure && <BannerSlim type="error" message={failure.message} />}
       {notice && <BannerSlim type="success" message={notice} />}
       {members.data && roles.data && (

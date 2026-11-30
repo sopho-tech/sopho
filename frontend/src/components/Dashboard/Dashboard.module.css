@@ -28,8 +28,9 @@
   justify-content: center;
   cursor: grab;
   transition:
-    opacity 0.15s ease,
-    background-color 0.15s ease;
+    opacity var(--transition-duration-fast) var(--transition-easing-default),
+    background-color var(--transition-duration-fast)
+      var(--transition-easing-default);
   z-index: var(--z-index-2);
 }
 
@@ -50,7 +51,7 @@
   max-height: 32px !important;
   background: transparent !important;
   cursor: nwse-resize !important;
-  transition: opacity 0.2s ease;
+  transition: var(--transition-fade);
   z-index: var(--z-index-2) !important;
   border: none !important;
   margin: 0 !important;
@@ -69,7 +70,8 @@
   min-width: 15px !important;
   min-height: 15px !important;
   border-radius: 0 0 var(--border-radius-lg) 0 !important;
-  transition: background-color 0.2s ease;
+  transition: background-color var(--transition-duration-fast)
+    var(--transition-easing-default);
   pointer-events: none;
   box-sizing: border-box !important;
 }

@@ -21,7 +21,7 @@
 
 .formLabel {
   font-size: var(--font-size-sm);
-  color: var(--color-grey-500);
+  color: var(--color-text-tertiary);
 }
 
 .basicFormFields {

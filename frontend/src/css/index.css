@@ -39,6 +39,22 @@ svg {
 
 button {
   all: unset;
+  cursor: pointer;
+}
+
+:where(
+  a,
+  button,
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  [tabindex="0"]
+):focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
 }
 
 input,
@@ -46,6 +62,10 @@ button,
 textarea,
 select {
   font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 p,
@@ -154,30 +174,49 @@ ul ul li {
 
   /* Semantic Variables */
   --color-background: var(--color-grey-100);
-  --color-hover: var(--color-grey-200);
-  --color-text: var(--color-grey-900);
-  --color-text-placeholder: var(--color-grey-500);
-  --color-text-on-accent: var(--color-grey-100);
-  --overlay-color: hsl(0deg 0% 0% / 60%);
-  --dialog-overlay-color: hsl(250deg 10% 10% / 35%);
+  --color-hover: hsl(250deg 23% 26% / 7%);
+  --color-pressed: hsl(250deg 23% 26% / 12%);
+  --color-accent-wash: color-mix(
+    in srgb,
+    var(--color-primary-200) 22%,
+    var(--color-background)
+  );
+  --color-text: hsl(249deg 26% 16% / 100%);
+  --color-text-secondary: hsl(250deg 13% 37% / 100%);
+  --color-text-tertiary: hsl(251deg 9% 45% / 100%);
+  --color-text-disabled: var(--color-grey-500);
+  --color-text-placeholder: var(--color-text-tertiary);
+  --color-text-on-action: hsl(0deg 0% 100% / 100%);
+  --color-text-error: var(--color-red-600);
+  --color-text-warning: var(--color-yellow-800);
+  --color-text-success: var(--color-green-600);
+  --color-action-primary: var(--color-primary-900);
+  --color-action-primary-hover: hsl(248deg 24% 35% / 100%);
+  --color-action-primary-active: hsl(250deg 24% 21% / 100%);
+  --color-action-destructive: var(--color-red-600);
+  --color-action-destructive-hover: var(--color-red-700);
+  --color-line: hsl(250deg 23% 26% / 10%);
+  --color-line-strong: hsl(250deg 23% 26% / 18%);
+  --color-line-control: hsl(250deg 23% 26% / 32%);
+  --color-line-hover: hsl(250deg 23% 26% / 45%);
+  --color-focus-ring: hsl(249deg 55% 59% / 100%);
+  --color-focus-halo: hsl(249deg 55% 59% / 16%);
+  --overlay-color: hsl(250deg 10% 10% / 35%);
   --input-background: var(--color-background);
-  --focus-ring: 0 0 0 3px var(--color-primary-200);
-  --inactive-color-normal: rgb(0 0 0 / 50%);
-  --inactive-color-high: rgb(0 0 0 / 10%);
-  --shadow-color: hsl(0deg 0% 0% / 20%);
-  --font-color: var(--color-grey-900);
-  --label-color: var(--color-grey-900);
-  --label-value-color: var(--color-grey-700);
-  --label-font-weight: var(--font-weight-medium);
+  --focus-outline: var(--border-width-thick) var(--border-style-solid)
+    var(--color-focus-ring);
+  --focus-outline-offset: var(--border-width-thick);
+  --focus-ring:
+    0 0 0 var(--border-width-thick) var(--color-background),
+    0 0 0 var(--border-width-heavy) var(--color-focus-ring);
+  --focus-ring-halo: 0 0 0 3px var(--color-focus-halo);
+  --label-color: var(--color-text);
 
   /* Font Families */
   --font-family-primary: "Roboto", sans-serif;
-  --font-family-secondary: "Playfair Display", serif;
   --font-family-mono:
     "JetBrains Mono", "Fira Code", "SF Mono", menlo, monospace;
   --font-primary: normal 400 var(--font-size-base) var(--font-family-primary);
-  --font-secondary: normal 400 var(--font-size-base)
-    var(--font-family-secondary);
 
   /* Typography Scale */
   --font-size-2xs: 0.625rem; /* 10px */
@@ -215,35 +254,27 @@ ul ul li {
   --letter-spacing-wide: 0.05em;
 
   /* Heading Typography (shared for Heading component and InlineEdit input) */
-  --heading-1-font-size: clamp(var(--font-size-4xl), 5vw, var(--font-size-4xl));
+  --heading-1-font-size: var(--font-size-3xl);
   --heading-1-line-height: var(--line-height-tight);
-  --heading-1-font-weight: var(--font-weight-bold);
+  --heading-1-font-weight: var(--font-weight-semibold);
   --heading-1-letter-spacing: var(--letter-spacing-tight);
-  --heading-2-font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-3xl));
+  --heading-2-font-size: var(--font-size-2xl);
   --heading-2-line-height: var(--line-height-snug);
   --heading-2-font-weight: var(--font-weight-semibold);
   --heading-2-letter-spacing: var(--letter-spacing-snug);
-  --heading-3-font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-2xl));
+  --heading-3-font-size: var(--font-size-xl);
   --heading-3-line-height: var(--line-height-comfortable);
   --heading-3-font-weight: var(--font-weight-semibold);
   --heading-3-letter-spacing: var(--letter-spacing-normal);
-  --heading-4-font-size: clamp(
-    var(--font-size-lg),
-    2.5vw,
-    var(--font-size-2xl)
-  );
+  --heading-4-font-size: var(--font-size-lg);
   --heading-4-line-height: var(--line-height-cozy);
   --heading-4-font-weight: var(--font-weight-medium);
   --heading-4-letter-spacing: var(--letter-spacing-normal);
-  --heading-5-font-size: clamp(var(--font-size-base), 2vw, var(--font-size-xl));
+  --heading-5-font-size: var(--font-size-base);
   --heading-5-line-height: var(--line-height-normal);
   --heading-5-font-weight: var(--font-weight-medium);
   --heading-5-letter-spacing: var(--letter-spacing-normal);
-  --heading-6-font-size: clamp(
-    var(--font-size-sm),
-    1.5vw,
-    var(--font-size-base)
-  );
+  --heading-6-font-size: var(--font-size-xs);
   --heading-6-line-height: var(--line-height-normal);
   --heading-6-font-weight: var(--font-weight-medium);
   --heading-6-letter-spacing: var(--letter-spacing-wide);
@@ -259,16 +290,12 @@ ul ul li {
   --space-xl: 2rem; /* 32px */
   --space-2xl: 3rem; /* 48px */
   --space-3xl: 4rem; /* 64px */
-
-  /* button sizes */
-  --button-size-small: 0.5rem;
   --button-size-normal: 1.25rem;
-  --button-size-large: 2rem;
 
   /* Border System */
 
   /* Border Widths */
-  --border-width-thin: 0.5px;
+  --border-width-thin: 1px;
   --border-width-medium: 1px;
   --border-width-thick: 2px;
   --border-width-heavy: 4px;
@@ -276,44 +303,33 @@ ul ul li {
   /* Border Styles */
   --border-style-solid: solid;
   --border-style-dashed: dashed;
-  --border-style-dotted: dotted;
 
   /* Border Colors */
-  --border-color-default: var(--color-grey-500);
+  --border-color-default: var(--color-line-strong);
   --border-color-background: var(--color-grey-100);
-  --border-color-light: var(--color-grey-300);
-  --border-color-dark: var(--color-grey-400);
-  --border-color-focus: var(--color-primary-500);
-  --border-color-error: var(--color-red-700);
-  --border-color-success: var(--color-green-500);
+  --border-color-light: var(--color-line);
+  --border-color-dark: var(--color-line-control);
+  --border-color-focus: var(--color-focus-ring);
 
   /* Semantic Borders */
   --border-input: var(--border-width-medium) var(--border-style-solid)
-    var(--border-color-default);
+    var(--border-color-dark);
   --border-input-focus: var(--border-width-medium) var(--border-style-solid)
     var(--border-color-focus);
   --border-section: var(--border-width-medium) var(--border-style-solid)
     var(--border-color-default);
   --border-card: var(--border-width-thin) var(--border-style-solid)
     var(--border-color-light);
-  --border-cell: var(--border-width-medium) var(--border-style-solid)
-    var(--border-color-default);
   --border-table-cell: var(--border-width-thin) var(--border-style-solid)
     var(--border-color-light);
   --border-divider: var(--border-width-medium) var(--border-style-solid)
     var(--border-color-light);
-  --border-separator: var(--border-width-thin) var(--border-style-dashed)
-    var(--border-color-default);
   --border-default-thin: var(--border-width-thin) var(--border-style-solid)
     var(--border-color-light);
   --border-default-medium: var(--border-width-medium) var(--border-style-solid)
     var(--border-color-light);
-  --border-primary-medium: var(--border-width-medium) var(--border-style-solid)
-    var(--color-primary-200);
   --border-warning: var(--border-width-medium) var(--border-style-solid)
     var(--color-yellow-400);
-  --border-background-thin: var(--border-width-thin) var(--border-style-solid)
-    var(--border-color-background);
   --border-dark-thin: var(--border-width-thin) var(--border-style-solid)
     var(--border-color-dark);
   --border-dark-medium: var(--border-width-medium) var(--border-style-solid)
@@ -326,8 +342,8 @@ ul ul li {
   --border-radius-sm: 0.125rem; /* 2px */
   --border-radius-md: 0.25rem; /* 4px */
   --border-radius-lg: 0.5rem; /* 8px */
-  --border-radius-xl: 1rem; /* 16px */
-  --border-radius-2xl: 1.5rem; /* 24px */
+  --border-radius-xl: 0.75rem; /* 12px */
+  --border-radius-2xl: 1rem; /* 16px */
   --border-radius-full: 9999px;
   --progress-meter-compact-track-width: 4.5rem;
 
@@ -350,19 +366,19 @@ ul ul li {
   --section-nav-item-active-shadow: 0 1px 2px hsl(250deg 60% 40% / 12%);
 
   /* Shadow System */
-  --shadow-2xs: 0 1px 2px hsl(0deg 0% 0% / 8%), 0 1px 1px hsl(0deg 0% 0% / 12%);
-  --shadow-outline: inset 0 0 0 var(--border-width-medium)
-    var(--border-color-dark);
-  --shadow-xs: 0 1px 3px hsl(0deg 0% 0% / 12%), 0 1px 2px hsl(0deg 0% 0% / 24%);
-  --shadow-sm: 0 3px 6px hsl(0deg 0% 0% / 15%), 0 2px 4px hsl(0deg 0% 0% / 12%);
+  --shadow-2xs: 0 1px 2px hsl(250deg 23% 26% / 8%);
+  --shadow-xs: 0 1px 3px hsl(250deg 23% 26% / 12%);
+  --shadow-sm: 0 4px 12px -4px hsl(250deg 23% 26% / 18%);
   --shadow-md:
-    0 3px 6px hsl(0deg 0% 0% / 10%), 0 10px 20px hsl(0deg 0% 0% / 15%);
+    0 0 0 var(--border-width-thin) var(--color-line),
+    0 12px 32px -12px hsl(250deg 23% 26% / 24%);
   --shadow-lg:
-    0 5px 10px hsl(0deg 0% 0% / 5%), 0 15px 25px hsl(0deg 0% 0% / 15%);
-  --shadow-xl: 0 20px 40px hsl(0deg 0% 0% / 20%);
-  --shadow-scroll: 0 6px 6px -6px hsl(0deg 0% 0% / 18%);
-  --shadow-primary-inset: inset 0 1px 0 var(--color-primary-100);
-  --shadow-green-inset: inset 0 1px 0 var(--color-green-300);
+    0 0 0 var(--border-width-thin) var(--color-line),
+    0 20px 48px -20px hsl(250deg 23% 26% / 28%);
+  --shadow-xl:
+    0 0 0 var(--border-width-thin) var(--color-line),
+    0 24px 60px -20px hsl(250deg 23% 26% / 28%);
+  --shadow-scroll: 0 6px 6px -6px hsl(250deg 23% 26% / 14%);
   --shadow-border-medium: 0 0 0 var(--border-width-medium)
     var(--border-color-light);
 
@@ -377,26 +393,51 @@ ul ul li {
   --z-index-8: 8;
   --z-index-9: 9;
   --z-index-10: 10;
+  --z-index-floating: 40;
 
   /* motion / transitions */
-  --transition-duration-short: 0.2s;
+  --transition-duration-instant: 80ms;
+  --transition-duration-fast: 120ms;
+  --transition-duration-short: 160ms;
+  --transition-duration-medium: 220ms;
+  --transition-duration-long: 400ms;
   --transition-easing-default: ease;
-  --transition-easing-standard-decelerate: cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-sidebar-width: width var(--transition-duration-short)
-    var(--transition-easing-standard-decelerate);
+  --transition-easing-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --transition-easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-offset: 4px;
+  --motion-scale-from: 0.97;
+  --motion-scale-press: 0.97;
+  --motion-scale-press-surface: 0.99;
+  --transition-sidebar-width: width var(--transition-duration-medium)
+    var(--transition-easing-in-out);
   --transition-fade: opacity var(--transition-duration-short)
-    var(--transition-easing-standard-decelerate);
-  --transition-color: color var(--transition-duration-short)
-    var(--transition-easing-standard-decelerate);
+    var(--transition-easing-out);
+  --transition-color: color var(--transition-duration-fast)
+    var(--transition-easing-default);
+  --control-height-sm: 1.75rem;
+  --control-height-md: 2rem;
+  --control-height-lg: 2.5rem;
+  --control-padding-x-sm: var(--space-xs);
+  --control-padding-x-md: var(--space-sm);
+  --control-padding-x-lg: var(--space-md);
   --opacity-disabled: 0.4;
   --avatar-size: 2rem;
   --avatar-size-sm: 1.25rem;
   --table-row-min-height: 3.5rem;
   --preview-height: 36rem;
   --transition-bg-color:
-    background-color var(--transition-duration-short)
+    background-color var(--transition-duration-fast)
       var(--transition-easing-default),
-    transform var(--transition-duration-short) var(--transition-easing-default);
+    transform var(--transition-duration-fast) var(--transition-easing-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-offset: 0px;
+    --motion-scale-from: 1;
+    --motion-scale-press: 1;
+    --motion-scale-press-surface: 1;
+  }
 }
 
 h1 {

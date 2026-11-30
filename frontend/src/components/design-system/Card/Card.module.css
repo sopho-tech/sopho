@@ -1,0 +1,21 @@
+.card {
+  border: var(--border-default-medium);
+}
+
+.interactive {
+  cursor: pointer;
+  transition:
+    border-color var(--transition-duration-short)
+      var(--transition-easing-default),
+    box-shadow var(--transition-duration-short) var(--transition-easing-default),
+    scale var(--transition-duration-fast) var(--transition-easing-out);
+}
+
+.interactive:hover {
+  border-color: var(--color-line-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.interactive:active {
+  scale: var(--motion-scale-press-surface);
+}

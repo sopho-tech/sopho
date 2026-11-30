@@ -9,6 +9,8 @@ import {
 } from "src/components/Platform/AIUsage";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { MotionConfig } from "motion/react";
+import { TooltipProvider } from "src/components/design-system/TooltipProvider";
 import "src/css/index.css";
 import { Home } from "src/components/Home/Home";
 import SignIn from "src/components/SignIn/SignIn";
@@ -285,7 +287,11 @@ const router = createBrowserRouter([
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ReactQueryClientProvider>
-      <RouterProvider router={router} />
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider>
+          <RouterProvider router={router} />
+        </TooltipProvider>
+      </MotionConfig>
     </ReactQueryClientProvider>
   </StrictMode>,
 );

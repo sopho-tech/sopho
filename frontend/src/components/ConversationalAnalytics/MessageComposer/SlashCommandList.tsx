@@ -70,6 +70,7 @@ export function SlashCommandList({
         align="start"
         sideOffset={4}
         preventAutoFocus
+        motion="none"
       >
         {items.length === 0 ? (
           <Box paddingX="md" paddingY="sm">

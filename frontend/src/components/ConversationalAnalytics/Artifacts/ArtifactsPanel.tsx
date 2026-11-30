@@ -4,7 +4,7 @@ import {
   MotionFlex,
   Text,
 } from "src/components/design-system";
-import { Duration, EASE } from "src/components/design-system/animation";
+import { Duration, EASE_OUT } from "src/components/design-system/animation";
 import { CanvasGeneratedCard } from "src/components/ConversationalAnalytics/CanvasGeneratedCard";
 import { useArtifacts } from "src/components/ConversationalAnalytics/Artifacts/ArtifactsContext";
 import {
@@ -15,7 +15,7 @@ import {
 const PANEL_STYLE = { flexShrink: 0 };
 const PANEL_INITIAL = { x: 16, opacity: 0 };
 const PANEL_ANIMATE = { x: 0, opacity: 1 };
-const PANEL_TRANSITION = { duration: Duration.FAST, ease: EASE };
+const PANEL_TRANSITION = { duration: Duration.MEDIUM, ease: EASE_OUT };
 const CLOSE_TOOLTIP = { text: "Close artifacts" };
 
 const renderArtifact = (artifact: Artifact) => {

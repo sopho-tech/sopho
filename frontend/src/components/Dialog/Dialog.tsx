@@ -1,5 +1,6 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
 import DialogStyles from "src/components/Dialog/Dialog.module.css";
+import overlayMotionStyles from "src/components/design-system/overlay_motion.module.css";
 import { IconButton } from "src/components/design-system/IconButton/IconButton";
 
 interface DialogProps {
@@ -34,9 +35,11 @@ export function Dialog({
       onOpenChange={handleOnOpenChange}
     >
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className={DialogStyles.dialogOverlay} />
+        <RadixDialog.Overlay
+          className={`${DialogStyles.dialogOverlay} ${overlayMotionStyles.backdrop}`}
+        />
         <RadixDialog.Content
-          className={`${DialogStyles.dialogContent} ${size === "sm" ? DialogStyles.dialogContentSm : ""} ${dialogContentStyleClass || ""}`}
+          className={`${DialogStyles.dialogContent} ${overlayMotionStyles.dialogOverlay} ${size === "sm" ? DialogStyles.dialogContentSm : ""} ${dialogContentStyleClass || ""}`}
           onClick={(event) => event.stopPropagation()}
         >
           <div className={DialogStyles.dialogHeadersContainer}>

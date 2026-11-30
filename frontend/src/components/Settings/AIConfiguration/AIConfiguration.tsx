@@ -5,7 +5,6 @@ import {
   Button,
   DropdownMenu,
   Flex,
-  Heading,
   IconButton,
   Table,
   Text,
@@ -28,6 +27,7 @@ import styles from "src/components/Settings/AIConfiguration/AIConfiguration.modu
 import { PlatformAiCard } from "src/components/Settings/AIConfiguration/PlatformAiCard";
 import { RemoveAiConfigurationDialog } from "src/components/Settings/AIConfiguration/RemoveAiConfigurationDialog";
 import { formatTimestamp } from "src/utils/timestamp_utils";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 type ProviderOption = { value: Provider; label: string };
 
@@ -256,14 +256,11 @@ export function AIConfiguration() {
 
   return (
     <Flex direction="column" gap="lg" width="100%" className={styles.page}>
-      <Flex direction="column" gap="2xs">
-        <Heading accessibilityLevel={2} size="2xl" textColor="black">
-          AI Configurations
-        </Heading>
-        <Text fontSize="sm" color="subtle">
-          Configure the LLM provider used for AI features.
-        </Text>
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="AI Configurations"
+        description="Configure the LLM provider used for AI features."
+      />
 
       {configuration && (
         <CurrentProviderTable

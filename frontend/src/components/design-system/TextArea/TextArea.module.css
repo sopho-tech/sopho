@@ -5,7 +5,10 @@
   padding: var(--space-xs);
   border-radius: var(--border-radius-lg);
   border: var(--border-dark-medium);
-  transition: border-color 0.2s;
+  transition:
+    border-color var(--transition-duration-fast)
+      var(--transition-easing-default),
+    box-shadow var(--transition-duration-fast) var(--transition-easing-default);
   color: var(--color-text);
   background-color: var(--input-background);
   width: 100%;
@@ -15,16 +18,20 @@
 }
 
 .textArea::placeholder {
-  color: var(--color-grey-500);
+  color: var(--color-text-placeholder);
 }
 
 .textArea:focus {
   outline: none;
   border: var(--border-focus-medium);
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring-halo);
 }
 
 .textArea:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+.textArea:hover:not(:disabled, :focus) {
+  border-color: var(--color-line-hover);
 }

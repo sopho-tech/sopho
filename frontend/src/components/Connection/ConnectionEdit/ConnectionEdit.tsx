@@ -186,7 +186,7 @@ export function ConnectionEdit() {
                     style={{
                       padding: "var(--space-sm) var(--space-md)",
                       backgroundColor: "var(--color-grey-100)",
-                      borderRadius: "var(--radius-md)",
+                      borderRadius: "var(--border-radius-md)",
                       color: "var(--color-grey-600)",
                     }}
                   >

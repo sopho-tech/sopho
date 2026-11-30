@@ -11,10 +11,10 @@
 
 .trigger:hover,
 .trigger[data-state="open"] {
-  background-color: var(--color-grey-200);
+  background-color: var(--color-hover);
 }
 
-.trigger:focus {
-  outline: 2px solid var(--color-primary-600);
-  outline-offset: 2px;
+.trigger:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
 }

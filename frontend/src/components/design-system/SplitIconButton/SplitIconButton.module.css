@@ -1,6 +1,7 @@
 .group {
   border-radius: var(--border-radius-full);
-  transition: background-color 0.15s ease-out;
+  transition: background-color var(--transition-duration-fast)
+    var(--transition-easing-default);
 }
 
 .group:hover {

@@ -1,6 +1,7 @@
 import * as RadixSelect from "@radix-ui/react-select";
 import { isValidElement } from "react";
 import SelectStyles from "src/components/design-system/Select/Select.module.css";
+import overlayMotionStyles from "src/components/design-system/overlay_motion.module.css";
 import { Icon } from "src/components/design-system/Icon";
 
 export type SelectOption = {
@@ -84,7 +85,7 @@ type SelectContentProps = {
 const SelectContent = ({ children }: SelectContentProps) => (
   <RadixSelect.Portal>
     <RadixSelect.Content
-      className={SelectStyles.selectContent}
+      className={`${SelectStyles.selectContent} ${overlayMotionStyles.scaleOverlay}`}
       position="popper"
       side="bottom"
       align="start"

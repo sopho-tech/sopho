@@ -5,7 +5,6 @@ import {
   Box,
   DropdownMenu,
   Flex,
-  Heading,
   IconButton,
   Input,
   Link,
@@ -34,6 +33,7 @@ import { FIRST_PAGE } from "src/constants/pagination";
 import { emailTemplatePath } from "src/utils/email_template";
 import { useDebouncedValue } from "src/utils/hooks";
 import { formatTimestamp } from "src/utils/timestamp_utils";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 function statusDetail(email: EmailLogEntryDto): string | null {
   if (email.last_error) {
@@ -163,14 +163,11 @@ export function SentEmails() {
 
   return (
     <Flex direction="column" gap="lg">
-      <Flex direction="column" gap="2xs">
-        <Heading accessibilityLevel={2} size="2xl" textColor="black">
-          Sent emails
-        </Heading>
-        <Text fontSize="sm" color="subtle">
-          Manage emails.
-        </Text>
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="Sent emails"
+        description="Manage emails."
+      />
       <Flex direction="row" alignItems="center" gap="sm">
         <Box sx={SEARCH_INPUT_STYLE}>
           <Input

@@ -146,7 +146,7 @@ export const COMMON_LEGEND_PROPS: Partial<LegendProps> = {
   align: "center",
   verticalAlign: "top",
   iconSize: 16,
-  inactiveColor: "#ccc",
+  inactiveColor: "var(--color-grey-400)",
 };
 
 export const renderToolTipContent = (
@@ -240,7 +240,7 @@ export const getSeriesColor = (colorIndex: number): string =>
 const CHART_TOOLTIP_PROPS: Partial<TooltipProps<ValueType, NameType>> = {
   content: renderToolTipContent,
   contentStyle: TOOLTIP_STYLE,
-  cursor: { fill: "rgba(0, 0, 0, 0.05)" },
+  cursor: { fill: "var(--color-hover)" },
   filterNull: false,
 };
 

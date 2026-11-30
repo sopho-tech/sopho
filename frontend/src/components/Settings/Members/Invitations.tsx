@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Navigate, useLocation } from "react-router";
-import { BannerSlim, Flex, Heading, Text } from "src/components/design-system";
+import { BannerSlim, Flex } from "src/components/design-system";
 import { useTenantPermission } from "src/api/tenant/queries";
 import {
   useInvitationDelivery,
@@ -11,6 +11,7 @@ import { PERMISSIONS } from "src/constants/permissions";
 import { InvitationsTable } from "src/components/Settings/Members/InvitationsTable";
 import { InvitePeopleButton } from "src/components/Settings/Members/InvitePeopleButton";
 import { useTenantPath } from "src/utils/tenant";
+import { PageHeader } from "src/components/design-system/PageHeader";
 
 export type InvitationsLocationState = {
   notice: string;
@@ -37,22 +38,16 @@ export function Invitations() {
 
   return (
     <Flex direction="column" gap="lg">
-      <Flex
-        direction="row"
-        justifyContent="space-between"
-        alignItems="flex-start"
-        gap="md"
-      >
-        <Flex direction="column" gap="2xs">
-          <Heading accessibilityLevel={2} size="2xl" textColor="black">
-            Invitations
-          </Heading>
-          <Text fontSize="sm" color="subtle">
-            Invite members to the tenant.
-          </Text>
-        </Flex>
-        <InvitePeopleButton onInvited={setNotice} />
-      </Flex>
+      <PageHeader
+        headingLevel={2}
+        title="Invitations"
+        description="Invite members to the tenant."
+        actions={
+          <>
+            <InvitePeopleButton onInvited={setNotice} />
+          </>
+        }
+      />
       {failure && <BannerSlim type="error" message={failure.message} />}
       {invitationDelivery.data?.unavailable_reason && (
         <BannerSlim

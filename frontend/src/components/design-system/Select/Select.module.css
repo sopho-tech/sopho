@@ -1,5 +1,5 @@
 .root {
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-lg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -10,6 +10,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
+  box-sizing: border-box;
+  min-height: var(--control-height-md);
   border-radius: var(--border-radius-lg);
   padding: 0 var(--space-2xs);
   font-size: var(--font-size-sm);
@@ -29,18 +31,24 @@
   padding: var(--space-2xs);
 }
 
-.selectTrigger:hover {
-  background-color: var(--color-grey-200);
+.selectTrigger[data-disabled] {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
 }
 
 .selectTrigger:focus-visible,
 .selectTrigger[data-state="open"] {
   border: var(--border-focus-medium);
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring-halo);
+}
+
+.selectTrigger:hover:not([data-disabled], :focus-visible, [data-state="open"]) {
+  background-color: var(--color-grey-200);
+  border-color: var(--color-line-hover);
 }
 
 .selectTrigger[data-placeholder] {
-  color: var(--color-grey-400);
+  color: var(--color-text-placeholder);
 }
 
 .selectIcon {
@@ -53,10 +61,10 @@
   min-width: var(--radix-select-trigger-width);
   max-height: var(--radix-select-content-available-height);
   background-color: var(--color-background);
-  border: var(--border-card);
-  border-radius: var(--border-radius-lg);
+  border-radius: var(--border-radius-xl);
   box-shadow: var(--shadow-md);
   z-index: var(--z-index-10);
+  transform-origin: var(--radix-select-content-transform-origin);
 }
 
 .selectViewport {
@@ -67,7 +75,7 @@
   font-size: var(--font-size-sm);
   line-height: 1;
   color: var(--color-text);
-  border-radius: var(--border-radius-md);
+  border-radius: var(--border-radius-lg);
   display: flex;
   align-items: center;
   padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xl);
@@ -77,25 +85,25 @@
 }
 
 .selectItem[data-disabled] {
-  color: var(--inactive-color-normal);
+  color: var(--color-text-tertiary);
   pointer-events: none;
 }
 
 .selectItem[data-highlighted] {
   outline: none;
-  background-color: var(--color-grey-200);
+  background-color: var(--color-hover);
 }
 
 .selectLabel {
   padding: 0 25px;
   font-size: var(--font-size-sm);
   line-height: 25px;
-  color: var(--inactive-color-normal);
+  color: var(--color-text-tertiary);
 }
 
 .selectSeparator {
-  height: 1px;
-  background-color: var(--color-grey-800);
+  height: var(--border-width-thin);
+  background-color: var(--color-line);
   margin: 5px;
 }
 
@@ -124,6 +132,14 @@
   background-color: transparent;
 }
 
+.selectTriggerGhost:hover:not(
+    [data-disabled],
+    :focus-visible,
+    [data-state="open"]
+  ) {
+  border-color: transparent;
+}
+
 .selectTriggerFullWidth {
   width: 100%;
   box-sizing: border-box;
@@ -140,5 +156,5 @@
 
 .selectItemDescription {
   font-size: var(--font-size-xs);
-  color: var(--color-grey-600);
+  color: var(--color-text-tertiary);
 }

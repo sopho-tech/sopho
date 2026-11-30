@@ -241,6 +241,65 @@ describe("conversational analytics", () => {
       .toBeVisible();
   });
 
+  test("the conversation actions chevron sits directly after the conversation name", async () => {
+    worker.use(
+      http.get(testTenantApiUrl(API_ENDPOINTS.AI_CONFIGURATION.GET), () =>
+        HttpResponse.json(AI_ON_OWN_KEY),
+      ),
+      http.get(
+        testTenantApiUrl(API_ENDPOINTS.CONVERSATIONAL_ANALYTICS.GET_ALL),
+        () =>
+          HttpResponse.json({ items: [], total: 0, page: 1, page_size: 25 }),
+      ),
+      http.get(
+        testTenantApiUrl(API_ENDPOINTS.CONVERSATIONAL_ANALYTICS.GET_BY_ID),
+        () => HttpResponse.json(conversationWithMessages(null)),
+      ),
+      http.post(
+        testTenantApiUrl(API_ENDPOINTS.CONVERSATIONAL_ANALYTICS.SUGGEST_NAME),
+        () => HttpResponse.json(CONVERSATION),
+      ),
+      http.post(
+        testTenantApiUrl(API_ENDPOINTS.CONVERSATIONAL_ANALYTICS.COMPLETION),
+        () =>
+          HttpResponse.json(
+            { error: "Too many requests. Try again in 12 seconds." },
+            { status: 429 },
+          ),
+      ),
+    );
+
+    await renderWithProviders({
+      routes: conversationRoutes,
+      initialPath: testTenantPath(
+        APP_ROUTES.CONVERSATIONAL_ANALYTICS_ROUTES.CONVERSATION.replace(
+          ":id",
+          CONVERSATION_ID,
+        ),
+      ),
+    });
+
+    const actionsTrigger = page.getByRole("button", {
+      name: "Conversation actions",
+    });
+    await expect.element(actionsTrigger).toBeVisible();
+    const triggerElement = actionsTrigger.element();
+    const nameElement = triggerElement.querySelector("span");
+    const chevronElement = triggerElement.querySelector("svg");
+    if (!nameElement || !chevronElement) {
+      throw new Error("The trigger is missing its name or its chevron");
+    }
+    const gapBetweenNameAndChevron =
+      chevronElement.getBoundingClientRect().left -
+      nameElement.getBoundingClientRect().right;
+
+    expect(gapBetweenNameAndChevron).toBeGreaterThanOrEqual(0);
+    expect(gapBetweenNameAndChevron).toBeLessThanOrEqual(8);
+    expect(triggerElement.getBoundingClientRect().right).toBe(
+      chevronElement.getBoundingClientRect().right,
+    );
+  });
+
   test("a refused completion shows the backend's message in the conversation", async () => {
     const refusalMessage = "Too many requests. Try again in 12 seconds.";
     worker.use(

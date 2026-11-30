@@ -1,14 +1,43 @@
 .button {
+  --icon-button-highlight-outset: 0px;
+
   border-radius: var(--border-radius-full);
   display: flex;
-  cursor: pointer;
-  transition: transform 0.1s ease-out;
+  position: relative;
+  isolation: isolate;
   align-items: center;
   justify-content: center;
+  transition:
+    background-color var(--transition-duration-fast)
+      var(--transition-easing-default),
+    scale var(--transition-duration-fast) var(--transition-easing-out);
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--icon-button-highlight-outset));
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: background-color var(--transition-duration-fast)
+    var(--transition-easing-default);
 }
 
 .sizeNone {
+  --icon-button-highlight-outset: var(--space-2xs);
+
   padding: 0;
+}
+
+.sizeNone::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, var(--icon-lg));
+  height: max(100%, var(--icon-lg));
+  translate: -50% -50%;
 }
 
 .sizeSm {
@@ -24,7 +53,7 @@
 }
 
 .button:active {
-  transform: scale(0.9);
+  scale: var(--motion-scale-press);
 }
 
 .button:disabled,
@@ -35,7 +64,7 @@
 
 .button:disabled:active,
 .button[aria-disabled="true"]:active {
-  transform: none;
+  scale: none;
 }
 
 .accent {
@@ -46,11 +75,11 @@
   color: var(--color-grey-100);
 }
 
-.white:hover {
+.white:hover:not(:disabled, [aria-disabled="true"]) {
   color: var(--color-grey-500);
 }
 
-.white:active {
+.white:active:not(:disabled, [aria-disabled="true"]) {
   color: var(--color-grey-400);
 }
 
@@ -58,14 +87,25 @@
   background-color: var(--color-background);
 }
 
-.grey:hover {
-  background-color: var(--color-grey-500);
+.grey:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--color-grey-200);
 }
 
-.grey:active {
-  background-color: var(--color-grey-400);
+.grey:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--color-grey-300);
 }
 
+.default,
 .transparent {
   background-color: transparent;
+}
+
+.default:hover:not(:disabled, [aria-disabled="true"])::before,
+.transparent:hover:not(:disabled, [aria-disabled="true"])::before {
+  background-color: var(--color-hover);
+}
+
+.default:active:not(:disabled, [aria-disabled="true"])::before,
+.transparent:active:not(:disabled, [aria-disabled="true"])::before {
+  background-color: var(--color-pressed);
 }

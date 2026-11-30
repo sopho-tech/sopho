@@ -51,10 +51,15 @@
 
 .formInput {
   font-size: var(--font-size-sm);
-  padding: var(--space-2xs);
+  min-height: var(--control-height-md);
+  padding: var(--space-2xs) var(--control-padding-x-md);
+  box-sizing: border-box;
   border-radius: var(--border-radius-lg);
   border: var(--border-input);
-  transition: border-color 0.2s;
+  transition:
+    border-color var(--transition-duration-fast)
+      var(--transition-easing-default),
+    box-shadow var(--transition-duration-fast) var(--transition-easing-default);
   color: var(--color-text);
   background-color: var(--input-background);
 }
@@ -72,13 +77,17 @@
 .formInput:focus {
   outline: none;
   border: var(--border-input-focus);
-  box-shadow: var(--shadow-accent-md);
+  box-shadow: var(--focus-ring-halo);
 }
 
 .formInput:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   background-color: var(--color-grey-100);
+}
+
+.formInput:hover:not(:disabled, :focus) {
+  border-color: var(--color-line-hover);
 }
 
 .formMessage {
